@@ -1,45 +1,21 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="id"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>PSSI Kutai Barat - Official Competition 2026</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background: #0a0a0a;
-            padding: 16px 12px 40px;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-        }
-
-        .container {
-            max-width: 550px;
-            width: 100%;
-            margin: 0 auto;
-            background: #0a0a0a;
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        .pssi-header { background: #ffffff; padding: 24px 20px 20px; text-align: center; }
+        body { background: #0a0a0a; padding: 16px 12px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; }
+        .container { max-width: 550px; width: 100%; margin: 0 auto; background: #0a0a0a; border-radius: 28px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+        .pssi-header { background: #fff; padding: 24px 20px 20px; text-align: center; }
         .logo-pssi img { max-width: 130px; height: auto; display: block; margin: 0 auto; }
         .event-title { color: #d4a017; font-size: 16px; font-weight: 900; letter-spacing: 3px; margin-top: 8px; text-transform: uppercase; }
-
         .event-nav { display: flex; background: #1a1a1a; border-bottom: 2px solid #2a2a2a; overflow-x: auto; }
         .event-btn { flex: 1; padding: 16px 12px; background: none; border: none; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.5); cursor: pointer; white-space: nowrap; min-height: 48px; }
         .event-btn.active { color: #fff; background: #0a3d2e; border-radius: 8px 8px 0 0; }
         .event-btn.active::after { content: ''; display: block; height: 3px; background: #d4a017; margin-top: 14px; border-radius: 3px; }
-
         .event-header { padding: 20px 16px; text-align: center; background: #1a1a1a; border-bottom: 1px solid #2a2a2a; }
         .event-logo { color: #fff; font-size: 20px; font-weight: 700; }
         .event-logo .sub { font-size: 14px; font-weight: 400; color: #888; display: block; margin-top: 4px; }
-
         .group-nav { display: flex; gap: 8px; padding: 12px 16px; background: #1a1a1a; border-bottom: 1px solid #2a2a2a; overflow-x: auto; }
         .group-btn { padding: 8px 20px; background: transparent; border: 2px solid #444; border-radius: 25px; font-size: 13px; font-weight: 600; color: #999; cursor: pointer; white-space: nowrap; min-height: 40px; }
         .group-btn[data-group="A"] { border-color: #ff6b6b; color: #ff6b6b; }
@@ -48,24 +24,18 @@
         .group-btn[data-group="B"].active { background: #4dabf7; color: #fff; border-color: #4dabf7; }
         .group-btn[data-group="C"] { border-color: #69db7c; color: #69db7c; }
         .group-btn[data-group="C"].active { background: #69db7c; color: #fff; border-color: #69db7c; }
-
         .sub-tabs { display: flex; background: #1a1a1a; border-bottom: 2px solid #2a2a2a; }
         .sub-tab { flex: 1; padding: 14px 12px; text-align: center; background: none; border: none; font-size: 14px; font-weight: 500; color: #777; cursor: pointer; min-height: 48px; transition: all 0.3s ease; }
         .sub-tab.active { color: #fff; background: #0a3d2e; font-weight: 600; border-radius: 8px 8px 0 0; }
-        .sub-tab:hover { color: #fff; }
-
         .content-panel { display: none; padding: 16px; background: #0a0a0a; animation: fadeIn 0.3s ease; }
         .content-panel.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
         .section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #fff; padding-left: 14px; position: relative; }
         .section-title::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, #d4a017, #0a3d2e); border-radius: 4px; }
         .section-divider { height: 2px; background: linear-gradient(90deg, #d4a017, transparent); margin: 20px 0 0 0; opacity: 0.3; }
-
-        .match-card { background: #1a1a1a; border-radius: 14px; padding: 16px; margin-bottom: 14px; border: 1px solid #2a2a2a; transition: all 0.2s; }
+        .match-card { background: #1a1a1a; border-radius: 14px; padding: 16px; margin-bottom: 14px; border: 1px solid #2a2a2a; }
         .match-card.past { border-left: 4px solid #0a3d2e; }
-        .match-card.upcoming { border-left: 4px solid #d4a017; background: #1a1a1a; }
-
+        .match-card.upcoming { border-left: 4px solid #d4a017; }
         .upcoming-grid { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
         .upcoming-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; }
         .upcoming-left .team-name { font-weight: 600; font-size: 13px; color: #fff; min-width: 60px; max-width: 120px; }
@@ -74,13 +44,11 @@
         .match-day-label { font-size: 10px; color: #d4a017; font-weight: 700; letter-spacing: 1px; }
         .match-full-date { font-size: 12px; color: #ddd; font-weight: 600; }
         .match-time { font-size: 11px; color: #888; }
-
         .match-header { font-size: 12px; color: #999; margin-bottom: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; font-weight: 500; }
         .match-teams { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; gap: 12px; flex-wrap: wrap; color: #fff; }
         .match-teams .team-name { flex: 1; min-width: 60px; }
         .match-teams .team-name:last-child { text-align: right; }
         .match-score { background: #2a2a2a; padding: 4px 16px; border-radius: 20px; font-weight: 700; font-size: 16px; white-space: nowrap; color: #fff; border: 2px solid #0a3d2e; min-width: 60px; text-align: center; }
-
         .match-details { margin-top: 12px; padding-top: 12px; border-top: 2px solid #2a2a2a; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
         .goal-left, .goal-right { font-size: 12px; line-height: 1.8; flex: 1; min-width: 120px; padding: 4px 8px; border-radius: 8px; }
         .goal-left { text-align: left; background: rgba(255,255,255,0.05); }
@@ -91,7 +59,6 @@
         .goal-item.yellow { color: #fcc419; }
         .goal-item.red { color: #ff6b6b; }
         .goal-item.owngoal { color: #ff922b; }
-
         .table-wrapper { overflow-x: auto; margin: 0 -4px; }
         .standing-table { width: 100%; font-size: 12px; border-collapse: collapse; min-width: 400px; }
         .standing-table th, .standing-table td { padding: 10px 8px; text-align: center; border-bottom: 1px solid #2a2a2a; color: #ddd; }
@@ -100,12 +67,10 @@
         .standing-table tr:nth-child(even) { background: #141414; }
         .standing-table .rank-number { font-weight: 600; color: #999; margin-right: 4px; }
         .standing-table .points { font-weight: 800; color: #d4a017; font-size: 14px; }
-
         .player-table { width: 100%; font-size: 13px; border-collapse: collapse; min-width: 300px; }
         .player-table th { background: #0a3d2e; color: #fff; font-weight: 700; padding: 12px 8px; text-align: left; font-size: 12px; text-transform: uppercase; }
         .player-table td { padding: 12px 8px; border-bottom: 1px solid #2a2a2a; color: #ddd; }
         .player-table tr:nth-child(even) { background: #141414; }
-        .player-table th:first-child, .player-table td:first-child { text-align: left; }
         .player-table th:nth-child(2), .player-table td:nth-child(2),
         .player-table th:nth-child(3), .player-table td:nth-child(3),
         .player-table th:nth-child(4), .player-table td:nth-child(4) { text-align: center; }
@@ -115,55 +80,33 @@
         .yellow-stat { color: #fcc419; font-weight: 700; }
         .red-stat { color: #ff6b6b; font-weight: 700; }
         .sg-stat { color: #d4a017; font-weight: 700; }
-
         .empty-message { padding: 40px 20px; text-align: center; color: #888; font-size: 15px; background: #141414; border-radius: 12px; }
 
-        /* ===== PANEL ADMIN ===== */
-        .admin-fab {
-            position: fixed; bottom: 20px; right: 20px;
-            width: 56px; height: 56px; border-radius: 50%;
-            background: linear-gradient(135deg, #d4a017, #b8860b);
-            color: #fff; font-size: 24px; border: none; cursor: pointer;
-            box-shadow: 0 4px 15px rgba(212,160,23,0.5);
-            z-index: 999; display: flex; align-items: center; justify-content: center;
-            transition: transform 0.2s;
-        }
+        .admin-fab { position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #d4a017, #b8860b); color: #fff; font-size: 24px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(212,160,23,0.5); z-index: 999; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
         .admin-fab:hover { transform: scale(1.1); }
-
-        .admin-modal {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.8);
-            z-index: 1000; display: none; align-items: flex-start;
-            justify-content: center; overflow-y: auto; padding: 20px 12px;
-        }
+        .admin-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 20px 12px; }
         .admin-modal.show { display: flex; }
-
         .admin-box { background: #1a1a1a; border-radius: 16px; width: 100%; max-width: 520px; margin: auto; border: 1px solid #2a2a2a; overflow: hidden; }
         .admin-box-head { padding: 16px 20px; background: #0a3d2e; display: flex; justify-content: space-between; align-items: center; }
         .admin-box-head h3 { color: #fff; font-size: 16px; }
         .admin-close { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; line-height: 1; }
         .admin-box-body { padding: 20px; max-height: 70vh; overflow-y: auto; }
-
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; color: #aaa; font-size: 12px; font-weight: 600; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%; padding: 10px 12px; background: #0a0a0a;
-            border: 1px solid #333; border-radius: 8px; color: #fff;
-            font-size: 14px; font-family: inherit;
-        }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; background: #0a0a0a; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 14px; font-family: inherit; }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #d4a017; }
         .form-row { display: flex; gap: 10px; }
         .form-row .form-group { flex: 1; }
         .form-help { font-size: 11px; color: #666; margin-top: 4px; line-height: 1.4; }
-
         .admin-btn { padding: 12px 20px; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 44px; }
         .btn-primary { background: #0a3d2e; color: #fff; border: 2px solid #d4a017; }
         .btn-primary:hover { background: #0d4f3b; }
         .btn-secondary { background: #2a2a2a; color: #ddd; }
         .btn-secondary:hover { background: #333; }
-
+        .btn-publish { background: linear-gradient(135deg, #d4a017, #b8860b); color: #fff; border: none; width: 100%; margin-top: 10px; font-size: 15px; padding: 14px; }
+        .btn-publish:hover { background: linear-gradient(135deg, #e0b030, #c8961b); }
         .admin-actions { display: flex; gap: 10px; margin-top: 20px; }
         .admin-actions button { flex: 1; }
-
         .list-match { background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .list-match-info { flex: 1; min-width: 0; }
         .list-match-title { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -172,10 +115,12 @@
         .list-match-actions button { padding: 6px 10px; border: none; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; }
         .btn-edit-sm { background: #4dabf7; color: #fff; }
         .btn-del-sm { background: #c0392b; color: #fff; }
-
         .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
         .admin-tab { flex: 1; padding: 10px; background: #0a0a0a; border: 1px solid #333; border-radius: 8px; color: #888; font-size: 13px; font-weight: 600; cursor: pointer; }
         .admin-tab.active { background: #0a3d2e; color: #fff; border-color: #d4a017; }
+        .publish-info { background: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 14px; margin-bottom: 16px; font-size: 12px; color: #aaa; line-height: 1.7; }
+        .publish-info strong { color: #d4a017; }
+        .publish-info ol { padding-left: 20px; margin-top: 6px; }
 
         @media (max-width: 480px) {
             body { padding: 8px 6px 30px; }
@@ -213,105 +158,1305 @@
         </div>
         <div class="event-title">OFFICIAL COMPETITION 2026</div>
     </div>
-
     <div class="event-nav" id="eventNav">
         <button class="event-btn active" data-event="women">Kubar Women</button>
         <button class="event-btn" data-event="u10">Bocah Seru U10</button>
         <button class="event-btn" data-event="u12">Bocah Seru U12</button>
     </div>
-
-    <div id="eventHeader"></div>
-    <div id="groupNavContainer"></div>
-    <div id="subTabsContainer"></div>
-    <div id="contentContainer"></div>
+    <div id="eventHeader"><div class="event-header"><div class="event-logo" style="color:#ff6b8a;">Kubar Women League<span class="sub" style="color:#ff6b8a;opacity:0.7;">⚽ Official Competition</span></div></div></div>
+    <div id="groupNavContainer"><div class="group-nav"><button class="group-btn active">All Teams</button></div></div>
+    <div id="subTabsContainer"><div class="sub-tabs"><button class="sub-tab active" data-sub="schedule">Pertandingan</button><button class="sub-tab" data-sub="standings">Klasemen</button><button class="sub-tab" data-sub="players">Pemain</button></div></div>
+    <div id="contentContainer"><div class="content-panel active"><div class="section-title">📅 Pertandingan</div><div class="match-card past"><div class="match-header"><span>11/12/2026 | 08.30 WITA</span></div><div class="match-teams"><span class="team-name">SSB GEISKA SPORT</span><span class="match-score">0 - 0</span><span class="team-name">SSB PERSIMUJA</span></div></div><div class="match-card past"><div class="match-header"><span>10/07/2026 | 15.00 WITA</span></div><div class="match-teams"><span class="team-name">AKADEMI NYUATAN BERSATU</span><span class="match-score">0 - 0</span><span class="team-name">SSB SIAM PUTRI</span></div></div><div class="match-card past"><div class="match-header"><span>10/07/2026 | 10.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB PERSIMUJA</span><span class="match-score">0 - 1</span><span class="team-name">SSB FC AJENDA</span></div><div class="match-details"><div class="goal-left"></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 4 Zahira Naimah</span></div></div></div><div class="match-card past"><div class="match-header"><span>10/07/2026 | 08.30 WITA</span></div><div class="match-teams"><span class="team-name">SSB DELIRIUM MUARA TAE</span><span class="match-score">3 - 0</span><span class="team-name">SSB GEISKA SPORT</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 2 Cinta Aulhia</span><span class="goal-item goal"><span class="emoji">⚽</span> 5 Novenza Laura</span><span class="goal-item owngoal"><span class="emoji">⚽</span> OG</span></div><div class="goal-right"><span class="goal-item yellow"><span class="emoji">🟨</span> 16 Febriani</span></div></div></div><div class="match-card past"><div class="match-header"><span>26/06/2026 | 15.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB DELIRIUM MUARA TAE</span><span class="match-score">1 - 2</span><span class="team-name">SSB PERSIMUJA</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 88 Novenza Laura</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 12 Yemma Sari</span><span class="goal-item goal"><span class="emoji">⚽</span> 13 Sandra Kirana</span></div></div></div><div class="match-card past"><div class="match-header"><span>26/06/2026 | 10.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB SIAM PUTRI</span><span class="match-score">1 - 1</span><span class="team-name">SSB GEISKA SPORT</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 2 Rania Laura</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 9 Nadya Novita Sari</span></div></div></div><div class="match-card past"><div class="match-header"><span>26/06/2026 | 08.30 WITA</span></div><div class="match-teams"><span class="team-name">SSB FC AJENDA</span><span class="match-score">3 - 2</span><span class="team-name">AKADEMI NYUATAN BERSATU</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 3 Angela</span><span class="goal-item goal"><span class="emoji">⚽</span> 7 Anjani</span><span class="goal-item owngoal"><span class="emoji">⚽</span> OG</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 11 Elena Sentia</span><span class="goal-item goal"><span class="emoji">⚽</span> 10 Sera</span></div></div></div><div class="match-card past"><div class="match-header"><span>12/06/2026 | 15.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB GEISKA SPORT</span><span class="match-score">1 - 4</span><span class="team-name">SSB FC AJENDA</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 10 Vanesa Putri</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 12 Brygitha</span><span class="goal-item goal"><span class="emoji">⚽</span> 3 Angela</span><span class="goal-item goal"><span class="emoji">⚽</span> 9 Ursula Melati A</span><span class="goal-item goal"><span class="emoji">⚽</span> 2 Angel</span></div></div></div><div class="match-card past"><div class="match-header"><span>12/06/2026 | 10.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB SIAM PUTRI</span><span class="match-score">0 - 0</span><span class="team-name">SSB DELIRIUM MUARA TAE</span></div></div><div class="match-card past"><div class="match-header"><span>12/06/2026 | 08.30 WITA</span></div><div class="match-teams"><span class="team-name">SSB PERSIMUJA</span><span class="match-score">0 - 1</span><span class="team-name">AKADEMI NYUATAN BERSATU</span></div><div class="match-details"><div class="goal-left"><span class="goal-item yellow"><span class="emoji">🟨</span> 13 Sandra Kirana</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 3 Gloria</span></div></div></div><div class="section-divider"></div></div></div>
 </div>
 
 <button class="admin-fab" id="adminFab" title="Panel Admin">⚙️</button>
-
-<div class="admin-modal" id="adminModal">
+<div class="admin-modal show" id="adminModal">
     <div class="admin-box">
         <div class="admin-box-head">
-            <h3 id="adminModalTitle">⚙️ Panel Admin</h3>
+            <h3 id="adminModalTitle">⚙️ Panel Admin - Kubar Women</h3>
             <button class="admin-close" id="adminClose">×</button>
         </div>
-        <div class="admin-box-body" id="adminBody"></div>
+        <div class="admin-box-body" id="adminBody"><div class="admin-tabs"><button class="admin-tab" id="tabList">📋 Daftar</button><button class="admin-tab" id="tabForm">➕ Tambah</button><button class="admin-tab active" id="tabPublish">💾 Publish</button></div><div id="adminPanelContent"><div class="publish-info"><strong>📥 Cara Publish ke Publik:</strong><ol><li>Klik tombol <strong>Download index.html</strong> di bawah</li><li>File <code>index.html</code> baru akan ter-download (sudah berisi data terbaru)</li><li>Upload file itu ke GitHub / Netlify (timpa file lama)</li><li>Tunggu 1-2 menit → publik lihat data terbaru ✅</li></ol></div><button class="admin-btn btn-publish" id="btnDownload">📥 Download index.html Terbaru</button><div style="margin-top:14px;font-size:11px;color:#666;line-height:1.6;text-align:center;">⚠️ File yang di-download sudah include semua data yang kamu input di Panel Admin.</div></div></div>
     </div>
 </div>
 
-<script>
+<script id="app-script">
 // ===== DATA DEFAULT =====
 var DATA_DEFAULT = {
-    women: {
-        teams: ["SSB PERSIMUJA", "SSB SIAM PUTRI", "SSB GEISKA SPORT", "SSB FC AJENDA", "SSB DELIRIUM MUARA TAE", "AKADEMI NYUATAN BERSATU"],
-        matches: [
-            { home: "SSB PERSIMUJA", away: "AKADEMI NYUATAN BERSATU", homeScore: 0, awayScore: 1, date: "12/06/2026", time: "08.30", homeScorers: [], awayScorers: [{number:3, name:"Gloria"}], homeYellows: [{number:13, name:"Sandra Kirana"}], awayYellows: [], homeReds: [], awayReds: [] },
-            { home: "SSB SIAM PUTRI", away: "SSB DELIRIUM MUARA TAE", homeScore: 0, awayScore: 0, date: "12/06/2026", time: "10.00", homeScorers: [], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-            { home: "SSB GEISKA SPORT", away: "SSB FC AJENDA", homeScore: 1, awayScore: 4, date: "12/06/2026", time: "15.00", homeScorers: [{number:10, name:"Vanesa Putri"}], awayScorers: [{number:12, name:"Brygitha"}, {number:3, name:"Angela"}, {number:9, name:"Ursula Melati A"}, {number:2, name:"Angel"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-            { home: "SSB FC AJENDA", away: "AKADEMI NYUATAN BERSATU", homeScore: 3, awayScore: 2, date: "26/06/2026", time: "08.30", homeScorers: [{number:3, name:"Angela"}, {number:7, name:"Anjani"}, {number:0, name:"OG"}], awayScorers: [{number:11, name:"Elena Sentia"}, {number:10, name:"Sera"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-            { home: "SSB SIAM PUTRI", away: "SSB GEISKA SPORT", homeScore: 1, awayScore: 1, date: "26/06/2026", time: "10.00", homeScorers: [{number:2, name:"Rania Laura"}], awayScorers: [{number:9, name:"Nadya Novita Sari"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-            { home: "SSB DELIRIUM MUARA TAE", away: "SSB PERSIMUJA", homeScore: 1, awayScore: 2, date: "26/06/2026", time: "15.00", homeScorers: [{number:88, name:"Novenza Laura"}], awayScorers: [{number:12, name:"Yemma Sari"}, {number:13, name:"Sandra Kirana"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-            { home: "SSB DELIRIUM MUARA TAE", away: "SSB GEISKA SPORT", homeScore: 3, awayScore: 0, date: "10/07/2026", time: "08.30", homeScorers: [{number:2, name:"Cinta Aulhia"}, {number:5, name:"Novenza Laura"}, {number:0, name:"OG"}], awayScorers: [], homeYellows: [], awayYellows: [{number:16, name:"Febriani"}], homeReds: [], awayReds: [] },
-            { home: "SSB PERSIMUJA", away: "SSB FC AJENDA", homeScore: 0, awayScore: 1, date: "10/07/2026", time: "10.00", homeScorers: [], awayScorers: [{number:4, name:"Zahira Naimah"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-            { home: "AKADEMI NYUATAN BERSATU", away: "SSB SIAM PUTRI", homeScore: 0, awayScore: 0, date: "10/07/2026", time: "15.00", homeScorers: [], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] }
+    "women": {
+        "teams": [
+            "SSB PERSIMUJA",
+            "SSB SIAM PUTRI",
+            "SSB GEISKA SPORT",
+            "SSB FC AJENDA",
+            "SSB DELIRIUM MUARA TAE",
+            "AKADEMI NYUATAN BERSATU"
+        ],
+        "matches": [
+            {
+                "home": "SSB PERSIMUJA",
+                "away": "AKADEMI NYUATAN BERSATU",
+                "homeScore": 0,
+                "awayScore": 1,
+                "date": "12/06/2026",
+                "time": "08.30",
+                "homeScorers": [],
+                "awayScorers": [
+                    {
+                        "number": 3,
+                        "name": "Gloria"
+                    }
+                ],
+                "homeYellows": [
+                    {
+                        "number": 13,
+                        "name": "Sandra Kirana"
+                    }
+                ],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
+            },
+            {
+                "home": "SSB SIAM PUTRI",
+                "away": "SSB DELIRIUM MUARA TAE",
+                "homeScore": 0,
+                "awayScore": 0,
+                "date": "12/06/2026",
+                "time": "10.00",
+                "homeScorers": [],
+                "awayScorers": [],
+                "homeYellows": [],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
+            },
+            {
+                "home": "SSB GEISKA SPORT",
+                "away": "SSB FC AJENDA",
+                "homeScore": 1,
+                "awayScore": 4,
+                "date": "12/06/2026",
+                "time": "15.00",
+                "homeScorers": [
+                    {
+                        "number": 10,
+                        "name": "Vanesa Putri"
+                    }
+                ],
+                "awayScorers": [
+                    {
+                        "number": 12,
+                        "name": "Brygitha"
+                    },
+                    {
+                        "number": 3,
+                        "name": "Angela"
+                    },
+                    {
+                        "number": 9,
+                        "name": "Ursula Melati A"
+                    },
+                    {
+                        "number": 2,
+                        "name": "Angel"
+                    }
+                ],
+                "homeYellows": [],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
+            },
+            {
+                "home": "SSB FC AJENDA",
+                "away": "AKADEMI NYUATAN BERSATU",
+                "homeScore": 3,
+                "awayScore": 2,
+                "date": "26/06/2026",
+                "time": "08.30",
+                "homeScorers": [
+                    {
+                        "number": 3,
+                        "name": "Angela"
+                    },
+                    {
+                        "number": 7,
+                        "name": "Anjani"
+                    },
+                    {
+                        "number": 0,
+                        "name": "OG"
+                    }
+                ],
+                "awayScorers": [
+                    {
+                        "number": 11,
+                        "name": "Elena Sentia"
+                    },
+                    {
+                        "number": 10,
+                        "name": "Sera"
+                    }
+                ],
+                "homeYellows": [],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
+            },
+            {
+                "home": "SSB SIAM PUTRI",
+                "away": "SSB GEISKA SPORT",
+                "homeScore": 1,
+                "awayScore": 1,
+                "date": "26/06/2026",
+                "time": "10.00",
+                "homeScorers": [
+                    {
+                        "number": 2,
+                        "name": "Rania Laura"
+                    }
+                ],
+                "awayScorers": [
+                    {
+                        "number": 9,
+                        "name": "Nadya Novita Sari"
+                    }
+                ],
+                "homeYellows": [],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
+            },
+            {
+                "home": "SSB DELIRIUM MUARA TAE",
+                "away": "SSB PERSIMUJA",
+                "homeScore": 1,
+                "awayScore": 2,
+                "date": "26/06/2026",
+                "time": "15.00",
+                "homeScorers": [
+                    {
+                        "number": 88,
+                        "name": "Novenza Laura"
+                    }
+                ],
+                "awayScorers": [
+                    {
+                        "number": 12,
+                        "name": "Yemma Sari"
+                    },
+                    {
+                        "number": 13,
+                        "name": "Sandra Kirana"
+                    }
+                ],
+                "homeYellows": [],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
+            },
+            {
+                "home": "SSB DELIRIUM MUARA TAE",
+                "away": "SSB GEISKA SPORT",
+                "homeScore": 3,
+                "awayScore": 0,
+                "date": "10/07/2026",
+                "time": "08.30",
+                "homeScorers": [
+                    {
+                        "number": 2,
+                        "name": "Cinta Aulhia"
+                    },
+                    {
+                        "number": 5,
+                        "name": "Novenza Laura"
+                    },
+                    {
+                        "number": 0,
+                        "name": "OG"
+                    }
+                ],
+                "awayScorers": [],
+                "homeYellows": [],
+                "awayYellows": [
+                    {
+                        "number": 16,
+                        "name": "Febriani"
+                    }
+                ],
+                "homeReds": [],
+                "awayReds": []
+            },
+            {
+                "home": "SSB PERSIMUJA",
+                "away": "SSB FC AJENDA",
+                "homeScore": 0,
+                "awayScore": 1,
+                "date": "10/07/2026",
+                "time": "10.00",
+                "homeScorers": [],
+                "awayScorers": [
+                    {
+                        "number": 4,
+                        "name": "Zahira Naimah"
+                    }
+                ],
+                "homeYellows": [],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
+            },
+            {
+                "home": "AKADEMI NYUATAN BERSATU",
+                "away": "SSB SIAM PUTRI",
+                "homeScore": 0,
+                "awayScore": 0,
+                "date": "10/07/2026",
+                "time": "15.00",
+                "homeScorers": [],
+                "awayScorers": [],
+                "homeYellows": [],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
+            },
+            {
+                "home": "SSB GEISKA SPORT",
+                "away": "SSB PERSIMUJA",
+                "homeScore": 0,
+                "awayScore": 0,
+                "date": "11/12/2026",
+                "time": "08.30",
+                "homeScorers": [],
+                "awayScorers": [],
+                "homeYellows": [],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
+            }
         ]
     },
-    u10: {
-        groups: { A: ["SSB FC AJENDA SDN 002 JD", "SSB ASIRA", "SSB PERSEMA", "SSB PERSIMUJA"], B: ["SSB MENARUNG", "SSB GEISKA SPORT", "SSB PETRAS", "SSB AZZELEN SOCCER"] },
-        matches: {
-            A: [
-                { home: "SSB FC AJENDA SDN 002 JD", away: "SSB PERSIMUJA", homeScore: 1, awayScore: 0, date: "13/06/2026", time: "10.00", homeScorers: [{number:8, name:"Kenzi"}], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB ASIRA", away: "SSB PERSEMA", homeScore: 1, awayScore: 3, date: "14/06/2026", time: "09.00", homeScorers: [{number:9, name:"Kenzo"}], awayScorers: [{number:8, name:"Ramdan Maulana"}, {number:15, name:"Novian Risky Akbar"}, {number:12, name:"Renaldy Kale"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB PERSIMUJA", away: "SSB ASIRA", homeScore: 2, awayScore: 0, date: "27/06/2026", time: "09.45", homeScorers: [{number:9, name:"Gerald"}, {number:12, name:"Skys"}], awayScorers: [], homeYellows: [{number:10, name:"Marvel"}], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB PERSEMA", away: "SSB FC AJENDA SDN 002 JD", homeScore: 4, awayScore: 0, date: "28/06/2026", time: "09.00", homeScorers: [{number:12, name:"Renaldy Kale"}, {number:12, name:"Renaldy Kale"}, {number:15, name:"Novian Risky Akbar"}, {number:5, name:"Sam"}], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB FC AJENDA SDN 002 JD", away: "SSB ASIRA", homeScore: 1, awayScore: 2, date: "11/07/2026", time: "09.00", homeScorers: [{number:8, name:"Khenzie"}], awayScorers: [{number:15, name:"Celo"}, {number:9, name:"Kenzo"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB PERSEMA", away: "SSB PERSIMUJA", homeScore: 0, awayScore: 0, date: "12/07/2026", time: "16.30", homeScorers: [], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] }
+    "u10": {
+        "groups": {
+            "A": [
+                "SSB FC AJENDA SDN 002 JD",
+                "SSB ASIRA",
+                "SSB PERSEMA",
+                "SSB PERSIMUJA"
             ],
-            B: [
-                { home: "SSB MENARUNG", away: "SSB AZZELEN SOCCER", homeScore: 0, awayScore: 6, date: "13/06/2026", time: "15.15", homeScorers: [], awayScorers: [{number:18, name:"Gabriel Orlando Eliah"}, {number:6, name:"Kristoper Diky Rapael"}, {number:11, name:"Azellen Esky Junio"}, {number:11, name:"Azellen Esky Junio"}, {number:11, name:"Azellen Esky Junio"}, {number:11, name:"Azellen Esky Junio"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB GEISKA SPORT", away: "SSB PETRAS", homeScore: 1, awayScore: 3, date: "14/06/2026", time: "09.45", homeScorers: [{number:3, name:"Christofer Lorenzo B"}], awayScorers: [{number:44, name:"Muhammad Qori Anhaf"}, {number:37, name:"Muhammad Adelio M A"}, {number:91, name:"Fick Zhou"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB AZZELEN SOCCER", away: "SSB GEISKA SPORT", homeScore: 4, awayScore: 1, date: "27/06/2026", time: "09.00", homeScorers: [{number:11, name:"Azellen Esky Junio"}, {number:11, name:"Azellen Esky Junio"}, {number:6, name:"Kristoper Diky Rapael"}, {number:18, name:"Gabriel Orlando Eliah"}], awayScorers: [{number:10, name:"Resaldo Christian"}], homeYellows: [{number:6, name:"Kristoper Diky Rapael"}], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB MENARUNG", away: "SSB PETRAS", homeScore: 0, awayScore: 2, date: "28/06/2026", time: "09.45", homeScorers: [], awayScorers: [{number:91, name:"Fick Zhou"}, {number:57, name:"Gasfar F K"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB MENARUNG", away: "SSB GEISKA SPORT", homeScore: 1, awayScore: 1, date: "11/07/2026", time: "15.45", homeScorers: [{number:4, name:"Marco"}], awayScorers: [{number:12, name:"Aurelli Bezalel"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB PETRAS", away: "SSB AZZELEN SOCCER", homeScore: 0, awayScore: 2, date: "12/07/2026", time: "09.00", homeScorers: [], awayScorers: [{number:11, name:"Azellen Esky Junio"}, {number:16, name:"Jordan Yapet L"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] }
+            "B": [
+                "SSB MENARUNG",
+                "SSB GEISKA SPORT",
+                "SSB PETRAS",
+                "SSB AZZELEN SOCCER"
+            ]
+        },
+        "matches": {
+            "A": [
+                {
+                    "home": "SSB FC AJENDA SDN 002 JD",
+                    "away": "SSB PERSIMUJA",
+                    "homeScore": 1,
+                    "awayScore": 0,
+                    "date": "13/06/2026",
+                    "time": "10.00",
+                    "homeScorers": [
+                        {
+                            "number": 8,
+                            "name": "Kenzi"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB ASIRA",
+                    "away": "SSB PERSEMA",
+                    "homeScore": 1,
+                    "awayScore": 3,
+                    "date": "14/06/2026",
+                    "time": "09.00",
+                    "homeScorers": [
+                        {
+                            "number": 9,
+                            "name": "Kenzo"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 8,
+                            "name": "Ramdan Maulana"
+                        },
+                        {
+                            "number": 15,
+                            "name": "Novian Risky Akbar"
+                        },
+                        {
+                            "number": 12,
+                            "name": "Renaldy Kale"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PERSIMUJA",
+                    "away": "SSB ASIRA",
+                    "homeScore": 2,
+                    "awayScore": 0,
+                    "date": "27/06/2026",
+                    "time": "09.45",
+                    "homeScorers": [
+                        {
+                            "number": 9,
+                            "name": "Gerald"
+                        },
+                        {
+                            "number": 12,
+                            "name": "Skys"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [
+                        {
+                            "number": 10,
+                            "name": "Marvel"
+                        }
+                    ],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PERSEMA",
+                    "away": "SSB FC AJENDA SDN 002 JD",
+                    "homeScore": 4,
+                    "awayScore": 0,
+                    "date": "28/06/2026",
+                    "time": "09.00",
+                    "homeScorers": [
+                        {
+                            "number": 12,
+                            "name": "Renaldy Kale"
+                        },
+                        {
+                            "number": 12,
+                            "name": "Renaldy Kale"
+                        },
+                        {
+                            "number": 15,
+                            "name": "Novian Risky Akbar"
+                        },
+                        {
+                            "number": 5,
+                            "name": "Sam"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB FC AJENDA SDN 002 JD",
+                    "away": "SSB ASIRA",
+                    "homeScore": 1,
+                    "awayScore": 2,
+                    "date": "11/07/2026",
+                    "time": "09.00",
+                    "homeScorers": [
+                        {
+                            "number": 8,
+                            "name": "Khenzie"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 15,
+                            "name": "Celo"
+                        },
+                        {
+                            "number": 9,
+                            "name": "Kenzo"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PERSEMA",
+                    "away": "SSB PERSIMUJA",
+                    "homeScore": 0,
+                    "awayScore": 0,
+                    "date": "12/07/2026",
+                    "time": "16.30",
+                    "homeScorers": [],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                }
+            ],
+            "B": [
+                {
+                    "home": "SSB MENARUNG",
+                    "away": "SSB AZZELEN SOCCER",
+                    "homeScore": 0,
+                    "awayScore": 6,
+                    "date": "13/06/2026",
+                    "time": "15.15",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 18,
+                            "name": "Gabriel Orlando Eliah"
+                        },
+                        {
+                            "number": 6,
+                            "name": "Kristoper Diky Rapael"
+                        },
+                        {
+                            "number": 11,
+                            "name": "Azellen Esky Junio"
+                        },
+                        {
+                            "number": 11,
+                            "name": "Azellen Esky Junio"
+                        },
+                        {
+                            "number": 11,
+                            "name": "Azellen Esky Junio"
+                        },
+                        {
+                            "number": 11,
+                            "name": "Azellen Esky Junio"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB GEISKA SPORT",
+                    "away": "SSB PETRAS",
+                    "homeScore": 1,
+                    "awayScore": 3,
+                    "date": "14/06/2026",
+                    "time": "09.45",
+                    "homeScorers": [
+                        {
+                            "number": 3,
+                            "name": "Christofer Lorenzo B"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 44,
+                            "name": "Muhammad Qori Anhaf"
+                        },
+                        {
+                            "number": 37,
+                            "name": "Muhammad Adelio M A"
+                        },
+                        {
+                            "number": 91,
+                            "name": "Fick Zhou"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB AZZELEN SOCCER",
+                    "away": "SSB GEISKA SPORT",
+                    "homeScore": 4,
+                    "awayScore": 1,
+                    "date": "27/06/2026",
+                    "time": "09.00",
+                    "homeScorers": [
+                        {
+                            "number": 11,
+                            "name": "Azellen Esky Junio"
+                        },
+                        {
+                            "number": 11,
+                            "name": "Azellen Esky Junio"
+                        },
+                        {
+                            "number": 6,
+                            "name": "Kristoper Diky Rapael"
+                        },
+                        {
+                            "number": 18,
+                            "name": "Gabriel Orlando Eliah"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 10,
+                            "name": "Resaldo Christian"
+                        }
+                    ],
+                    "homeYellows": [
+                        {
+                            "number": 6,
+                            "name": "Kristoper Diky Rapael"
+                        }
+                    ],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB MENARUNG",
+                    "away": "SSB PETRAS",
+                    "homeScore": 0,
+                    "awayScore": 2,
+                    "date": "28/06/2026",
+                    "time": "09.45",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 91,
+                            "name": "Fick Zhou"
+                        },
+                        {
+                            "number": 57,
+                            "name": "Gasfar F K"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB MENARUNG",
+                    "away": "SSB GEISKA SPORT",
+                    "homeScore": 1,
+                    "awayScore": 1,
+                    "date": "11/07/2026",
+                    "time": "15.45",
+                    "homeScorers": [
+                        {
+                            "number": 4,
+                            "name": "Marco"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 12,
+                            "name": "Aurelli Bezalel"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PETRAS",
+                    "away": "SSB AZZELEN SOCCER",
+                    "homeScore": 0,
+                    "awayScore": 2,
+                    "date": "12/07/2026",
+                    "time": "09.00",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 11,
+                            "name": "Azellen Esky Junio"
+                        },
+                        {
+                            "number": 16,
+                            "name": "Jordan Yapet L"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                }
             ]
         }
     },
-    u12: {
-        groups: {
-            A: ["SSB DIANDRA", "SSB SKD", "SSB PERSEMA", "SSB FC AJENDA SDN 002 JD", "SSB FAJAR UTAMA", "SSB PERSIPUR"],
-            B: ["SSB MENARUNG", "SSB GELORA PUTRA SENDAWAR", "SSB NEOFELIZ", "SSB ASIRA", "AKADEMI NYUATAN BERSATU", "SSB PERSIMUJA"],
-            C: ["SSB GEISKA SPORT", "SSB PETRAS", "SSB JAYA PRANA", "SSB KUBAR SOCCER SCHOOL", "SSB AZZELLEN SOCCER"]
+    "u12": {
+        "groups": {
+            "A": [
+                "SSB DIANDRA",
+                "SSB SKD",
+                "SSB PERSEMA",
+                "SSB FC AJENDA SDN 002 JD",
+                "SSB FAJAR UTAMA",
+                "SSB PERSIPUR"
+            ],
+            "B": [
+                "SSB MENARUNG",
+                "SSB GELORA PUTRA SENDAWAR",
+                "SSB NEOFELIZ",
+                "SSB ASIRA",
+                "AKADEMI NYUATAN BERSATU",
+                "SSB PERSIMUJA"
+            ],
+            "C": [
+                "SSB GEISKA SPORT",
+                "SSB PETRAS",
+                "SSB JAYA PRANA",
+                "SSB KUBAR SOCCER SCHOOL",
+                "SSB AZZELLEN SOCCER"
+            ]
         },
-        matches: {
-            A: [
-                { home: "SSB DIANDRA", away: "SSB PERSIPUR", homeScore: 0, awayScore: 2, date: "13/06/2026", time: "14.30", homeScorers: [], awayScorers: [{number:10, name:"Arka Al Azzam"}, {number:7, name:"Rendi Rahmat Saputra"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB FC AJENDA SDN 002 JD", away: "SSB PERSEMA", homeScore: 1, awayScore: 2, date: "13/06/2026", time: "16.00", homeScorers: [{number:7, name:"Theovilus Agustian"}], awayScorers: [{number:11, name:"Rajindra Nadhif Arjenio"}, {number:18, name:"Critian Jansen"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB SKD", away: "SSB FAJAR UTAMA", homeScore: 0, awayScore: 1, date: "14/06/2026", time: "10.30", homeScorers: [], awayScorers: [{number:18, name:"Noventius Crystiano Nese"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB SKD", away: "SSB PERSEMA", homeScore: 1, awayScore: 0, date: "27/06/2026", time: "10.30", homeScorers: [{number:8, name:"Pandi C H"}], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB PERSIPUR", away: "SSB FC AJENDA SDN 002 JD", homeScore: 1, awayScore: 1, date: "28/06/2026", time: "15.00", homeScorers: [{number:10, name:"Arka Al Azzam"}], awayScorers: [{number:18, name:"Alvin"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB DIANDRA", away: "SSB FAJAR UTAMA", homeScore: 0, awayScore: 6, date: "28/06/2026", time: "16.30", homeScorers: [], awayScorers: [{number:22, name:"Ferry Arnoldus"}, {number:22, name:"Ferry Arnoldus"}, {number:22, name:"Ferry Arnoldus"}, {number:52, name:"Diego Trystan B"}, {number:19, name:"Adrianus Juan"}, {number:28, name:"Muhammad Rizky S"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB DIANDRA", away: "SSB FC AJENDA SDN 002 JD", homeScore: 1, awayScore: 0, date: "11/07/2026", time: "10.30", homeScorers: [{number:16, name:"Ahmad Azka A"}], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB PERSIPUR", away: "SSB SKD", homeScore: 0, awayScore: 1, date: "12/07/2026", time: "09.45", homeScorers: [], awayScorers: [{number:8, name:"Pandi Septian H"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB FAJAR UTAMA", away: "SSB PERSEMA", homeScore: 3, awayScore: 0, date: "12/07/2026", time: "15.45", homeScorers: [{number:22, name:"Ferry Arnoldus"}, {number:22, name:"Ferry Arnoldus"}, {number:0, name:"OG"}], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] }
+        "matches": {
+            "A": [
+                {
+                    "home": "SSB DIANDRA",
+                    "away": "SSB PERSIPUR",
+                    "homeScore": 0,
+                    "awayScore": 2,
+                    "date": "13/06/2026",
+                    "time": "14.30",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 10,
+                            "name": "Arka Al Azzam"
+                        },
+                        {
+                            "number": 7,
+                            "name": "Rendi Rahmat Saputra"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB FC AJENDA SDN 002 JD",
+                    "away": "SSB PERSEMA",
+                    "homeScore": 1,
+                    "awayScore": 2,
+                    "date": "13/06/2026",
+                    "time": "16.00",
+                    "homeScorers": [
+                        {
+                            "number": 7,
+                            "name": "Theovilus Agustian"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 11,
+                            "name": "Rajindra Nadhif Arjenio"
+                        },
+                        {
+                            "number": 18,
+                            "name": "Critian Jansen"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB SKD",
+                    "away": "SSB FAJAR UTAMA",
+                    "homeScore": 0,
+                    "awayScore": 1,
+                    "date": "14/06/2026",
+                    "time": "10.30",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 18,
+                            "name": "Noventius Crystiano Nese"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB SKD",
+                    "away": "SSB PERSEMA",
+                    "homeScore": 1,
+                    "awayScore": 0,
+                    "date": "27/06/2026",
+                    "time": "10.30",
+                    "homeScorers": [
+                        {
+                            "number": 8,
+                            "name": "Pandi C H"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PERSIPUR",
+                    "away": "SSB FC AJENDA SDN 002 JD",
+                    "homeScore": 1,
+                    "awayScore": 1,
+                    "date": "28/06/2026",
+                    "time": "15.00",
+                    "homeScorers": [
+                        {
+                            "number": 10,
+                            "name": "Arka Al Azzam"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 18,
+                            "name": "Alvin"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB DIANDRA",
+                    "away": "SSB FAJAR UTAMA",
+                    "homeScore": 0,
+                    "awayScore": 6,
+                    "date": "28/06/2026",
+                    "time": "16.30",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 22,
+                            "name": "Ferry Arnoldus"
+                        },
+                        {
+                            "number": 22,
+                            "name": "Ferry Arnoldus"
+                        },
+                        {
+                            "number": 22,
+                            "name": "Ferry Arnoldus"
+                        },
+                        {
+                            "number": 52,
+                            "name": "Diego Trystan B"
+                        },
+                        {
+                            "number": 19,
+                            "name": "Adrianus Juan"
+                        },
+                        {
+                            "number": 28,
+                            "name": "Muhammad Rizky S"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB DIANDRA",
+                    "away": "SSB FC AJENDA SDN 002 JD",
+                    "homeScore": 1,
+                    "awayScore": 0,
+                    "date": "11/07/2026",
+                    "time": "10.30",
+                    "homeScorers": [
+                        {
+                            "number": 16,
+                            "name": "Ahmad Azka A"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PERSIPUR",
+                    "away": "SSB SKD",
+                    "homeScore": 0,
+                    "awayScore": 1,
+                    "date": "12/07/2026",
+                    "time": "09.45",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 8,
+                            "name": "Pandi Septian H"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB FAJAR UTAMA",
+                    "away": "SSB PERSEMA",
+                    "homeScore": 3,
+                    "awayScore": 0,
+                    "date": "12/07/2026",
+                    "time": "15.45",
+                    "homeScorers": [
+                        {
+                            "number": 22,
+                            "name": "Ferry Arnoldus"
+                        },
+                        {
+                            "number": 22,
+                            "name": "Ferry Arnoldus"
+                        },
+                        {
+                            "number": 0,
+                            "name": "OG"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                }
             ],
-            B: [
-                { home: "AKADEMI NYUATAN BERSATU", away: "SSB PERSIMUJA", homeScore: 0, awayScore: 2, date: "13/06/2026", time: "16.45", homeScorers: [], awayScorers: [{number:19, name:"Rafhael Triwidjaya"}, {number:19, name:"Rafhael Triwidjaya"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB MENARUNG", away: "SSB ASIRA", homeScore: 1, awayScore: 1, date: "14/06/2026", time: "15.00", homeScorers: [{number:10, name:"Alvino Maydi Tristan"}], awayScorers: [{number:44, name:"Dion"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB GELORA PUTRA SENDAWAR", away: "SSB NEOFELIZ", homeScore: 3, awayScore: 0, date: "14/06/2026", time: "15.45", homeScorers: [{number:19, name:"Renaldy"}, {number:10, name:"Christian Rafael"}, {number:12, name:"Jokowi"}], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB MENARUNG", away: "SSB GELORA PUTRA SENDAWAR", homeScore: 3, awayScore: 0, date: "27/06/2026", time: "15.00", homeScorers: [{number:11, name:"Gabriel"}, {number:5, name:"Aron Adriel"}, {number:10, name:"Alvino Maydi Tristan"}], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB PERSIMUJA", away: "SSB NEOFELIZ", homeScore: 2, awayScore: 0, date: "27/06/2026", time: "16.30", homeScorers: [{number:7, name:"Farhan Nur"}, {number:11, name:"Frandika Willyam"}], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "AKADEMI NYUATAN BERSATU", away: "SSB ASIRA", homeScore: 4, awayScore: 0, date: "28/06/2026", time: "15.45", homeScorers: [{number:13, name:"Valdy"}, {number:13, name:"Valdy"}, {number:11, name:"Radian"}, {number:8, name:"Riko"}], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB GELORA PUTRA SENDAWAR", away: "AKADEMI NYUATAN BERSATU", homeScore: 3, awayScore: 1, date: "11/07/2026", time: "09.45", homeScorers: [{number:10, name:"Christian Rafael S"}, {number:17, name:"Mario R J"}, {number:0, name:"OG"}], awayScorers: [{number:6, name:"Isak"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB NEOFELIZ", away: "SSB MENARUNG", homeScore: 2, awayScore: 0, date: "11/07/2026", time: "15.00", homeScorers: [{number:4, name:"Adistio Dwi Putra"}, {number:12, name:"Delano Gayl"}], awayScorers: [], homeYellows: [], awayYellows: [], homeReds: [{number:13, name:"Julian Samuel"}], awayReds: [] },
-                { home: "SSB ASIRA", away: "SSB PERSIMUJA", homeScore: 0, awayScore: 1, date: "12/07/2026", time: "15.00", homeScorers: [], awayScorers: [{number:10, name:"Rafhael Triwidjaja"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] }
+            "B": [
+                {
+                    "home": "AKADEMI NYUATAN BERSATU",
+                    "away": "SSB PERSIMUJA",
+                    "homeScore": 0,
+                    "awayScore": 2,
+                    "date": "13/06/2026",
+                    "time": "16.45",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 19,
+                            "name": "Rafhael Triwidjaya"
+                        },
+                        {
+                            "number": 19,
+                            "name": "Rafhael Triwidjaya"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB MENARUNG",
+                    "away": "SSB ASIRA",
+                    "homeScore": 1,
+                    "awayScore": 1,
+                    "date": "14/06/2026",
+                    "time": "15.00",
+                    "homeScorers": [
+                        {
+                            "number": 10,
+                            "name": "Alvino Maydi Tristan"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 44,
+                            "name": "Dion"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB GELORA PUTRA SENDAWAR",
+                    "away": "SSB NEOFELIZ",
+                    "homeScore": 3,
+                    "awayScore": 0,
+                    "date": "14/06/2026",
+                    "time": "15.45",
+                    "homeScorers": [
+                        {
+                            "number": 19,
+                            "name": "Renaldy"
+                        },
+                        {
+                            "number": 10,
+                            "name": "Christian Rafael"
+                        },
+                        {
+                            "number": 12,
+                            "name": "Jokowi"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB MENARUNG",
+                    "away": "SSB GELORA PUTRA SENDAWAR",
+                    "homeScore": 3,
+                    "awayScore": 0,
+                    "date": "27/06/2026",
+                    "time": "15.00",
+                    "homeScorers": [
+                        {
+                            "number": 11,
+                            "name": "Gabriel"
+                        },
+                        {
+                            "number": 5,
+                            "name": "Aron Adriel"
+                        },
+                        {
+                            "number": 10,
+                            "name": "Alvino Maydi Tristan"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PERSIMUJA",
+                    "away": "SSB NEOFELIZ",
+                    "homeScore": 2,
+                    "awayScore": 0,
+                    "date": "27/06/2026",
+                    "time": "16.30",
+                    "homeScorers": [
+                        {
+                            "number": 7,
+                            "name": "Farhan Nur"
+                        },
+                        {
+                            "number": 11,
+                            "name": "Frandika Willyam"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "AKADEMI NYUATAN BERSATU",
+                    "away": "SSB ASIRA",
+                    "homeScore": 4,
+                    "awayScore": 0,
+                    "date": "28/06/2026",
+                    "time": "15.45",
+                    "homeScorers": [
+                        {
+                            "number": 13,
+                            "name": "Valdy"
+                        },
+                        {
+                            "number": 13,
+                            "name": "Valdy"
+                        },
+                        {
+                            "number": 11,
+                            "name": "Radian"
+                        },
+                        {
+                            "number": 8,
+                            "name": "Riko"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB GELORA PUTRA SENDAWAR",
+                    "away": "AKADEMI NYUATAN BERSATU",
+                    "homeScore": 3,
+                    "awayScore": 1,
+                    "date": "11/07/2026",
+                    "time": "09.45",
+                    "homeScorers": [
+                        {
+                            "number": 10,
+                            "name": "Christian Rafael S"
+                        },
+                        {
+                            "number": 17,
+                            "name": "Mario R J"
+                        },
+                        {
+                            "number": 0,
+                            "name": "OG"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 6,
+                            "name": "Isak"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB NEOFELIZ",
+                    "away": "SSB MENARUNG",
+                    "homeScore": 2,
+                    "awayScore": 0,
+                    "date": "11/07/2026",
+                    "time": "15.00",
+                    "homeScorers": [
+                        {
+                            "number": 4,
+                            "name": "Adistio Dwi Putra"
+                        },
+                        {
+                            "number": 12,
+                            "name": "Delano Gayl"
+                        }
+                    ],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [
+                        {
+                            "number": 13,
+                            "name": "Julian Samuel"
+                        }
+                    ],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB ASIRA",
+                    "away": "SSB PERSIMUJA",
+                    "homeScore": 0,
+                    "awayScore": 1,
+                    "date": "12/07/2026",
+                    "time": "15.00",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 10,
+                            "name": "Rafhael Triwidjaja"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                }
             ],
-            C: [
-                { home: "SSB JAYA PRANA", away: "SSB AZZELLEN SOCCER", homeScore: 0, awayScore: 2, date: "13/06/2026", time: "10.40", homeScorers: [], awayScorers: [{number:10, name:"Abdul H H Hardianto"}, {number:10, name:"Abdul H H Hardianto"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB GEISKA SPORT", away: "SSB PETRAS", homeScore: 1, awayScore: 1, date: "14/06/2026", time: "16.30", homeScorers: [{number:7, name:"Saka Pratama"}], awayScorers: [{number:18, name:"Berlin"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB AZZELLEN SOCCER", away: "SSB KUBAR SOCCER SCHOOL", homeScore: 3, awayScore: 5, date: "27/06/2026", time: "15.45", homeScorers: [{number:2, name:"Deandly H"}, {number:2, name:"Deandly H"}, {number:14, name:"Aska"}], awayScorers: [{number:9, name:"Handika"}, {number:9, name:"Handika"}, {number:9, name:"Handika"}, {number:49, name:"Nico"}, {number:0, name:"OG"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB JAYA PRANA", away: "SSB GEISKA SPORT", homeScore: 2, awayScore: 1, date: "28/06/2026", time: "10.30", homeScorers: [{number:16, name:"Tristan Aditya"}, {number:9, name:"Muhammad Alif"}], awayScorers: [{number:12, name:"Romeo Lerian"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB KUBAR SOCCER SCHOOL", away: "SSB GEISKA SPORT", homeScore: 5, awayScore: 1, date: "11/07/2026", time: "16.30", homeScorers: [{number:9, name:"Handika"}, {number:9, name:"Handika"}, {number:9, name:"Handika"}, {number:18, name:"Khalis"}, {number:0, name:"OG"}], awayScorers: [{number:7, name:"Saka Pratama"}], homeYellows: [], awayYellows: [], homeReds: [], awayReds: [] },
-                { home: "SSB PETRAS", away: "SSB AZZELLEN SOCCER", homeScore: 0, awayScore: 0, date: "12/07/2026", time: "10.30", homeScorers: [], awayScorers: [], homeYellows: [], awayYellows: [{number:0, name:"Coach"}], homeReds: [], awayReds: [] }
+            "C": [
+                {
+                    "home": "SSB JAYA PRANA",
+                    "away": "SSB AZZELLEN SOCCER",
+                    "homeScore": 0,
+                    "awayScore": 2,
+                    "date": "13/06/2026",
+                    "time": "10.40",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 10,
+                            "name": "Abdul H H Hardianto"
+                        },
+                        {
+                            "number": 10,
+                            "name": "Abdul H H Hardianto"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB GEISKA SPORT",
+                    "away": "SSB PETRAS",
+                    "homeScore": 1,
+                    "awayScore": 1,
+                    "date": "14/06/2026",
+                    "time": "16.30",
+                    "homeScorers": [
+                        {
+                            "number": 7,
+                            "name": "Saka Pratama"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 18,
+                            "name": "Berlin"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB AZZELLEN SOCCER",
+                    "away": "SSB KUBAR SOCCER SCHOOL",
+                    "homeScore": 3,
+                    "awayScore": 5,
+                    "date": "27/06/2026",
+                    "time": "15.45",
+                    "homeScorers": [
+                        {
+                            "number": 2,
+                            "name": "Deandly H"
+                        },
+                        {
+                            "number": 2,
+                            "name": "Deandly H"
+                        },
+                        {
+                            "number": 14,
+                            "name": "Aska"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 9,
+                            "name": "Handika"
+                        },
+                        {
+                            "number": 9,
+                            "name": "Handika"
+                        },
+                        {
+                            "number": 9,
+                            "name": "Handika"
+                        },
+                        {
+                            "number": 49,
+                            "name": "Nico"
+                        },
+                        {
+                            "number": 0,
+                            "name": "OG"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB JAYA PRANA",
+                    "away": "SSB GEISKA SPORT",
+                    "homeScore": 2,
+                    "awayScore": 1,
+                    "date": "28/06/2026",
+                    "time": "10.30",
+                    "homeScorers": [
+                        {
+                            "number": 16,
+                            "name": "Tristan Aditya"
+                        },
+                        {
+                            "number": 9,
+                            "name": "Muhammad Alif"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 12,
+                            "name": "Romeo Lerian"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB KUBAR SOCCER SCHOOL",
+                    "away": "SSB GEISKA SPORT",
+                    "homeScore": 5,
+                    "awayScore": 1,
+                    "date": "11/07/2026",
+                    "time": "16.30",
+                    "homeScorers": [
+                        {
+                            "number": 9,
+                            "name": "Handika"
+                        },
+                        {
+                            "number": 9,
+                            "name": "Handika"
+                        },
+                        {
+                            "number": 9,
+                            "name": "Handika"
+                        },
+                        {
+                            "number": 18,
+                            "name": "Khalis"
+                        },
+                        {
+                            "number": 0,
+                            "name": "OG"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 7,
+                            "name": "Saka Pratama"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PETRAS",
+                    "away": "SSB AZZELLEN SOCCER",
+                    "homeScore": 0,
+                    "awayScore": 0,
+                    "date": "12/07/2026",
+                    "time": "10.30",
+                    "homeScorers": [],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [
+                        {
+                            "number": 0,
+                            "name": "Coach"
+                        }
+                    ],
+                    "homeReds": [],
+                    "awayReds": []
+                }
             ]
         }
     }
@@ -330,44 +1475,38 @@ function loadData() {
     } catch (e) { console.warn('LS error', e); }
     return JSON.parse(JSON.stringify(DATA_DEFAULT));
 }
-
 function saveData(data) {
     try { localStorage.setItem(LS_KEY, JSON.stringify(data)); }
     catch (e) { alert('Gagal simpan data: ' + e.message); }
 }
 
 var DATA = loadData();
-
 var currentEvent = 'women';
 var currentGroup = 'A';
 var currentSubTab = 'schedule';
 
 // ===== HELPERS =====
-function parseMatchDateTime(dateStr, timeStr) {
-    var p = dateStr.split('/');
-    var t = timeStr.split('.');
-    return new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]), parseInt(t[0]), parseInt(t[1] || 0));
+function parseMatchDateTime(d, t) {
+    var p = d.split('/'), tt = t.split('.');
+    return new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]), parseInt(tt[0]), parseInt(tt[1] || 0));
 }
-function getEventData(event) { return DATA[event] || null; }
-function getMatches(event, group) {
-    var data = getEventData(event);
-    if (!data) return [];
-    if (event === 'women') return data.matches || [];
-    if (group && data.matches && data.matches[group]) return data.matches[group];
+function getEventData(e) { return DATA[e] || null; }
+function getMatches(e, g) {
+    var d = getEventData(e); if (!d) return [];
+    if (e === 'women') return d.matches || [];
+    if (g && d.matches && d.matches[g]) return d.matches[g];
     return [];
 }
-function getTeams(event, group) {
-    var data = getEventData(event);
-    if (!data) return [];
-    if (event === 'women') return data.teams || [];
-    if (group && data.groups && data.groups[group]) return data.groups[group];
+function getTeams(e, g) {
+    var d = getEventData(e); if (!d) return [];
+    if (e === 'women') return d.teams || [];
+    if (g && d.groups && d.groups[g]) return d.groups[g];
     return [];
 }
 function calculateStandings(teams, matches) {
-    var st = {};
-    teams.forEach(function(t){ st[t] = { played:0, win:0, draw:0, loss:0, gf:0, ga:0, points:0 }; });
+    var st = {}; teams.forEach(function(t){ st[t] = { played:0, win:0, draw:0, loss:0, gf:0, ga:0, points:0 }; });
     var now = new Date();
-    matches.forEach(function(m) {
+    matches.forEach(function(m){
         if (parseMatchDateTime(m.date, m.time) >= now) return;
         if (!st[m.home] || !st[m.away]) return;
         st[m.home].played++; st[m.away].played++;
@@ -377,27 +1516,20 @@ function calculateStandings(teams, matches) {
         else if (m.homeScore < m.awayScore) { st[m.away].win++; st[m.home].loss++; st[m.away].points += 3; }
         else { st[m.home].draw++; st[m.away].draw++; st[m.home].points++; st[m.away].points++; }
     });
-    var result = [];
-    for (var t in st) {
-        var s = st[t];
-        result.push({ team:t, played:s.played, win:s.win, draw:s.draw, loss:s.loss, gf:s.gf, ga:s.ga, points:s.points, sg:s.gf - s.ga });
-    }
-    result.sort(function(a,b){
-        if (b.points !== a.points) return b.points - a.points;
-        if (b.sg !== a.sg) return b.sg - a.sg;
-        return b.gf - a.gf;
-    });
-    return result;
+    var r = [];
+    for (var t in st) { var s = st[t]; r.push({ team:t, played:s.played, win:s.win, draw:s.draw, loss:s.loss, gf:s.gf, ga:s.ga, points:s.points, sg:s.gf - s.ga }); }
+    r.sort(function(a,b){ if (b.points !== a.points) return b.points - a.points; if (b.sg !== a.sg) return b.sg - a.sg; return b.gf - a.gf; });
+    return r;
 }
 function collectPlayers(matches) {
-    var players = {};
-    function add(name, number, team, type) {
-        if (number === 0 && name === 'OG') return;
-        var key = name + '-' + team;
-        if (!players[key]) players[key] = { name:name, number:number, team:team, goals:0, yellows:0, reds:0 };
-        players[key][type]++;
+    var p = {};
+    function add(name, num, team, type) {
+        if (num === 0 && name === 'OG') return;
+        var k = name + '-' + team;
+        if (!p[k]) p[k] = { name:name, number:num, team:team, goals:0, yellows:0, reds:0 };
+        p[k][type]++;
     }
-    matches.forEach(function(m) {
+    matches.forEach(function(m){
         m.homeScorers.forEach(function(s){ add(s.name, s.number, m.home, 'goals'); });
         m.awayScorers.forEach(function(s){ add(s.name, s.number, m.away, 'goals'); });
         m.homeYellows.forEach(function(s){ add(s.name, s.number, m.home, 'yellows'); });
@@ -405,10 +1537,9 @@ function collectPlayers(matches) {
         m.homeReds.forEach(function(s){ add(s.name, s.number, m.home, 'reds'); });
         m.awayReds.forEach(function(s){ add(s.name, s.number, m.away, 'reds'); });
     });
-    var result = [];
-    for (var k in players) result.push(players[k]);
-    result.sort(function(a,b){ return b.goals - a.goals; });
-    return result;
+    var r = []; for (var k in p) r.push(p[k]);
+    r.sort(function(a,b){ return b.goals - a.goals; });
+    return r;
 }
 function getHariIndo(d) { return ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()]; }
 function formatTanggalLengkap(d) {
@@ -422,27 +1553,21 @@ function render() {
     var data = getEventData(currentEvent);
     var groups = (!isWomen && data && data.groups) ? Object.keys(data.groups) : null;
 
-    var groupNav = document.getElementById('groupNavContainer');
-    if (isWomen) {
-        groupNav.innerHTML = '<div class="group-nav"><button class="group-btn active">All Teams</button></div>';
-    } else if (groups) {
+    var gn = document.getElementById('groupNavContainer');
+    if (isWomen) gn.innerHTML = '<div class="group-nav"><button class="group-btn active">All Teams</button></div>';
+    else if (groups) {
         var gh = '<div class="group-nav">';
-        groups.forEach(function(g){
-            gh += '<button class="group-btn' + (currentGroup === g ? ' active' : '') + '" data-group="' + g + '">Group ' + g + '</button>';
-        });
-        gh += '</div>';
-        groupNav.innerHTML = gh;
+        groups.forEach(function(g){ gh += '<button class="group-btn' + (currentGroup === g ? ' active' : '') + '" data-group="' + g + '">Group ' + g + '</button>'; });
+        gh += '</div>'; gn.innerHTML = gh;
     }
 
     var matches = getMatches(currentEvent, isWomen ? null : currentGroup);
     var teams = getTeams(currentEvent, isWomen ? null : currentGroup);
     var players = collectPlayers(matches);
     var standings = calculateStandings(teams, matches);
-
     var now = new Date();
     var sorted = matches.slice().sort(function(a,b){
-        var da = parseMatchDateTime(a.date, a.time);
-        var db = parseMatchDateTime(b.date, b.time);
+        var da = parseMatchDateTime(a.date, a.time), db = parseMatchDateTime(b.date, b.time);
         var pa = da < now, pb = db < now;
         if (pa !== pb) return pa ? 1 : -1;
         if (!pa && !pb) return da - db;
@@ -452,87 +1577,63 @@ function render() {
     document.getElementById('subTabsContainer').innerHTML = '<div class="sub-tabs">' +
         '<button class="sub-tab' + (currentSubTab === 'schedule' ? ' active' : '') + '" data-sub="schedule">Pertandingan</button>' +
         '<button class="sub-tab' + (currentSubTab === 'standings' ? ' active' : '') + '" data-sub="standings">Klasemen</button>' +
-        '<button class="sub-tab' + (currentSubTab === 'players' ? ' active' : '') + '" data-sub="players">Pemain</button>' +
-        '</div>';
+        '<button class="sub-tab' + (currentSubTab === 'players' ? ' active' : '') + '" data-sub="players">Pemain</button></div>';
 
     var html = '';
     if (currentSubTab === 'schedule') {
         html = '<div class="content-panel active"><div class="section-title">📅 Pertandingan</div>';
-        if (sorted.length === 0) {
-            html += '<div class="empty-message">Belum ada data pertandingan</div>';
-        } else {
-            sorted.forEach(function(m){
-                var md = parseMatchDateTime(m.date, m.time);
-                if (md >= now) {
-                    html += '<div class="match-card upcoming"><div class="upcoming-grid">';
-                    html += '<div class="upcoming-left"><span class="team-name">' + m.home + '</span><span class="vs-text">VS</span><span class="team-name">' + m.away + '</span></div>';
-                    html += '<div class="upcoming-right"><div class="match-day-label">MATCH DAY</div><div class="match-full-date">' + getHariIndo(md) + ', ' + formatTanggalLengkap(md) + '</div><div class="match-time">' + m.time.replace('.', ':') + ' WITA</div></div>';
-                    html += '</div></div>';
-                } else {
-                    html += '<div class="match-card past"><div class="match-header"><span>' + m.date + ' | ' + m.time + ' WITA</span></div>';
-                    html += '<div class="match-teams"><span class="team-name">' + m.home + '</span><span class="match-score">' + m.homeScore + ' - ' + m.awayScore + '</span><span class="team-name">' + m.away + '</span></div>';
-                    html += renderMatchDetails(m);
-                    html += '</div>';
-                }
-            });
-        }
+        if (sorted.length === 0) html += '<div class="empty-message">Belum ada data pertandingan</div>';
+        else sorted.forEach(function(m){
+            var md = parseMatchDateTime(m.date, m.time);
+            if (md >= now) {
+                html += '<div class="match-card upcoming"><div class="upcoming-grid">';
+                html += '<div class="upcoming-left"><span class="team-name">' + m.home + '</span><span class="vs-text">VS</span><span class="team-name">' + m.away + '</span></div>';
+                html += '<div class="upcoming-right"><div class="match-day-label">MATCH DAY</div><div class="match-full-date">' + getHariIndo(md) + ', ' + formatTanggalLengkap(md) + '</div><div class="match-time">' + m.time.replace('.', ':') + ' WITA</div></div>';
+                html += '</div></div>';
+            } else {
+                html += '<div class="match-card past"><div class="match-header"><span>' + m.date + ' | ' + m.time + ' WITA</span></div>';
+                html += '<div class="match-teams"><span class="team-name">' + m.home + '</span><span class="match-score">' + m.homeScore + ' - ' + m.awayScore + '</span><span class="team-name">' + m.away + '</span></div>';
+                html += renderMatchDetails(m);
+                html += '</div>';
+            }
+        });
         html += '<div class="section-divider"></div></div>';
     } else if (currentSubTab === 'standings') {
         html = '<div class="content-panel active"><div class="section-title">📊 Klasemen</div>';
-        if (standings.length === 0) {
-            html += '<div class="empty-message">Belum ada data klasemen</div>';
-        } else {
+        if (standings.length === 0) html += '<div class="empty-message">Belum ada data klasemen</div>';
+        else {
             html += '<div class="table-wrapper"><table class="standing-table"><thead><tr><th>Tim</th><th>M</th><th>W</th><th>D</th><th>L</th><th>GM</th><th>GK</th><th>SG</th><th>Poin</th></tr></thead><tbody>';
-            standings.forEach(function(s, i){
-                html += '<tr><td><span class="rank-number">' + (i+1) + '.</span> ' + s.team + '</td><td>' + s.played + '</td><td>' + s.win + '</td><td>' + s.draw + '</td><td>' + s.loss + '</td><td>' + s.gf + '</td><td>' + s.ga + '</td><td class="sg-stat">' + s.sg + '</td><td class="points">' + s.points + '</td></tr>';
-            });
+            standings.forEach(function(s, i){ html += '<tr><td><span class="rank-number">' + (i+1) + '.</span> ' + s.team + '</td><td>' + s.played + '</td><td>' + s.win + '</td><td>' + s.draw + '</td><td>' + s.loss + '</td><td>' + s.gf + '</td><td>' + s.ga + '</td><td class="sg-stat">' + s.sg + '</td><td class="points">' + s.points + '</td></tr>'; });
             html += '</tbody></table></div>';
         }
         html += '<div class="section-divider"></div></div>';
     } else {
         html = '<div class="content-panel active"><div class="section-title">⚽ Statistik Pemain</div>';
-        if (players.length === 0) {
-            html += '<div class="empty-message">Belum ada data pemain</div>';
-        } else {
+        if (players.length === 0) html += '<div class="empty-message">Belum ada data pemain</div>';
+        else {
             html += '<div class="table-wrapper"><table class="player-table"><thead><tr><th>Pemain</th><th>⚽ Gol</th><th>🟨 Kuning</th><th>🟥 Merah</th></tr></thead><tbody>';
-            players.forEach(function(p){
-                html += '<tr><td><div class="player-name-team">' + p.number + ' ' + p.name + '</div><div class="player-team">' + p.team + '</div></td><td class="goal-stat">' + p.goals + '</td><td class="yellow-stat">' + p.yellows + '</td><td class="red-stat">' + p.reds + '</td></tr>';
-            });
+            players.forEach(function(p){ html += '<tr><td><div class="player-name-team">' + p.number + ' ' + p.name + '</div><div class="player-team">' + p.team + '</div></td><td class="goal-stat">' + p.goals + '</td><td class="yellow-stat">' + p.yellows + '</td><td class="red-stat">' + p.reds + '</td></tr>'; });
             html += '</tbody></table></div>';
         }
         html += '<div class="section-divider"></div></div>';
     }
     document.getElementById('contentContainer').innerHTML = html;
 
-    document.querySelectorAll('.group-btn[data-group]').forEach(function(b){
-        b.addEventListener('click', function(){ currentGroup = this.getAttribute('data-group'); render(); });
-    });
-    document.querySelectorAll('.sub-tab').forEach(function(b){
-        b.addEventListener('click', function(){ currentSubTab = this.getAttribute('data-sub'); render(); });
-    });
+    document.querySelectorAll('.group-btn[data-group]').forEach(function(b){ b.addEventListener('click', function(){ currentGroup = this.getAttribute('data-group'); render(); }); });
+    document.querySelectorAll('.sub-tab').forEach(function(b){ b.addEventListener('click', function(){ currentSubTab = this.getAttribute('data-sub'); render(); }); });
 }
-
 function renderEventHeader() {
-    var names = { women:'Kubar Women League', u10:'Bocah Seru U10', u12:'Bocah Seru U12' };
-    var colors = { women:'#ff6b8a', u10:'#ff6b35', u12:'#2196f3' };
-    var color = colors[currentEvent];
-    document.getElementById('eventHeader').innerHTML = '<div class="event-header"><div class="event-logo" style="color:' + color + ';">' + names[currentEvent] + '<span class="sub" style="color:' + color + ';opacity:0.7;">⚽ Official Competition</span></div></div>';
+    var n = { women:'Kubar Women League', u10:'Bocah Seru U10', u12:'Bocah Seru U12' };
+    var c = { women:'#ff6b8a', u10:'#ff6b35', u12:'#2196f3' };
+    document.getElementById('eventHeader').innerHTML = '<div class="event-header"><div class="event-logo" style="color:' + c[currentEvent] + ';">' + n[currentEvent] + '<span class="sub" style="color:' + c[currentEvent] + ';opacity:0.7;">⚽ Official Competition</span></div></div>';
 }
-
 function renderMatchDetails(m) {
     var L = '', R = '';
-    function addScorers(list) {
-        var s = '';
-        list.forEach(function(x){
-            if (x.number === 0 && x.name === 'OG') s += '<span class="goal-item owngoal"><span class="emoji">⚽</span> OG</span>';
-            else s += '<span class="goal-item goal"><span class="emoji">⚽</span> ' + x.number + ' ' + x.name + '</span>';
-        });
-        return s;
-    }
-    L += addScorers(m.homeScorers);
+    function addS(list) { var s = ''; list.forEach(function(x){ if (x.number === 0 && x.name === 'OG') s += '<span class="goal-item owngoal"><span class="emoji">⚽</span> OG</span>'; else s += '<span class="goal-item goal"><span class="emoji">⚽</span> ' + x.number + ' ' + x.name + '</span>'; }); return s; }
+    L += addS(m.homeScorers);
     m.homeYellows.forEach(function(y){ L += '<span class="goal-item yellow"><span class="emoji">🟨</span> ' + y.number + ' ' + y.name + '</span>'; });
     m.homeReds.forEach(function(r){ L += '<span class="goal-item red"><span class="emoji">🟥</span> ' + r.number + ' ' + r.name + '</span>'; });
-    R += addScorers(m.awayScorers);
+    R += addS(m.awayScorers);
     m.awayYellows.forEach(function(y){ R += '<span class="goal-item yellow"><span class="emoji">🟨</span> ' + y.number + ' ' + y.name + '</span>'; });
     m.awayReds.forEach(function(r){ R += '<span class="goal-item red"><span class="emoji">🟥</span> ' + r.number + ' ' + r.name + '</span>'; });
     if (!L && !R) return '';
@@ -544,25 +1645,17 @@ document.querySelectorAll('.event-btn').forEach(function(b){
         document.querySelectorAll('.event-btn').forEach(function(x){ x.classList.remove('active'); });
         this.classList.add('active');
         currentEvent = this.getAttribute('data-event');
-        currentGroup = 'A';
-        currentSubTab = 'schedule';
+        currentGroup = 'A'; currentSubTab = 'schedule';
         render();
     });
 });
 
-// ===== PANEL ADMIN =====
+// ===== ADMIN PANEL =====
 var adminModal = document.getElementById('adminModal');
 var adminBody = document.getElementById('adminBody');
-document.getElementById('adminFab').addEventListener('click', function(){
-    adminModal.classList.add('show');
-    renderAdminPanel();
-});
-document.getElementById('adminClose').addEventListener('click', function(){
-    adminModal.classList.remove('show');
-});
-adminModal.addEventListener('click', function(e){
-    if (e.target === adminModal) adminModal.classList.remove('show');
-});
+document.getElementById('adminFab').addEventListener('click', function(){ adminModal.classList.add('show'); renderAdminPanel(); });
+document.getElementById('adminClose').addEventListener('click', function(){ adminModal.classList.remove('show'); });
+adminModal.addEventListener('click', function(e){ if (e.target === adminModal) adminModal.classList.remove('show'); });
 
 function getCurrentTeams() {
     if (currentEvent === 'women') return DATA.women.teams;
@@ -571,57 +1664,44 @@ function getCurrentTeams() {
 }
 
 function renderAdminPanel() {
-    var titleEl = document.getElementById('adminModalTitle');
-    var evName = { women:'Kubar Women', u10:'Bocah Seru U10', u12:'Bocah Seru U12' }[currentEvent];
-    titleEl.textContent = '⚙️ Panel Admin - ' + evName + (currentEvent !== 'women' ? ' (Grup ' + currentGroup + ')' : '');
-
+    var t = document.getElementById('adminModalTitle');
+    var n = { women:'Kubar Women', u10:'Bocah Seru U10', u12:'Bocah Seru U12' }[currentEvent];
+    t.textContent = '⚙️ Panel Admin - ' + n + (currentEvent !== 'women' ? ' (Grup ' + currentGroup + ')' : '');
     adminBody.innerHTML = '<div class="admin-tabs">' +
         '<button class="admin-tab active" id="tabList">📋 Daftar</button>' +
-        '<button class="admin-tab" id="tabForm">➕ Tambah Baru</button>' +
+        '<button class="admin-tab" id="tabForm">➕ Tambah</button>' +
+        '<button class="admin-tab" id="tabPublish">💾 Publish</button>' +
         '</div><div id="adminPanelContent"></div>';
-
-    document.getElementById('tabList').addEventListener('click', function(){
-        document.getElementById('tabList').classList.add('active');
-        document.getElementById('tabForm').classList.remove('active');
-        showList();
-    });
-    document.getElementById('tabForm').addEventListener('click', function(){
-        document.getElementById('tabForm').classList.add('active');
-        document.getElementById('tabList').classList.remove('active');
-        showForm(null);
-    });
+    document.getElementById('tabList').addEventListener('click', function(){ activateTab('tabList'); showList(); });
+    document.getElementById('tabForm').addEventListener('click', function(){ activateTab('tabForm'); showForm(null); });
+    document.getElementById('tabPublish').addEventListener('click', function(){ activateTab('tabPublish'); showPublish(); });
     showList();
+}
+function activateTab(id) {
+    ['tabList', 'tabForm', 'tabPublish'].forEach(function(x){ document.getElementById(x).classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
 }
 
 function showList() {
     var matches = getMatches(currentEvent, currentEvent === 'women' ? null : currentGroup);
     var panel = document.getElementById('adminPanelContent');
     var html = '';
-    if (matches.length === 0) {
-        html = '<div class="empty-message">Belum ada pertandingan</div>';
-    } else {
-        matches.forEach(function(m, i){
-            html += '<div class="list-match">';
-            html += '<div class="list-match-info"><div class="list-match-title">' + m.home + ' ' + m.homeScore + '-' + m.awayScore + ' ' + m.away + '</div><div class="list-match-sub">' + m.date + ' | ' + m.time + ' WITA</div></div>';
-            html += '<div class="list-match-actions"><button class="btn-edit-sm" data-idx="' + i + '">✏️</button><button class="btn-del-sm" data-idx="' + i + '">🗑️</button></div>';
-            html += '</div>';
-        });
-    }
-    html += '<div style="margin-top:16px;font-size:11px;color:#666;text-align:center;">💡 Data tersimpan di browser ini saja (localStorage)</div>';
-    panel.innerHTML = html;
-
-    panel.querySelectorAll('.btn-edit-sm').forEach(function(b){
-        b.addEventListener('click', function(){ showForm({ idx: parseInt(this.getAttribute('data-idx')) }); });
+    if (matches.length === 0) html = '<div class="empty-message">Belum ada pertandingan</div>';
+    else matches.forEach(function(m, i){
+        html += '<div class="list-match">';
+        html += '<div class="list-match-info"><div class="list-match-title">' + m.home + ' ' + m.homeScore + '-' + m.awayScore + ' ' + m.away + '</div><div class="list-match-sub">' + m.date + ' | ' + m.time + ' WITA</div></div>';
+        html += '<div class="list-match-actions"><button class="btn-edit-sm" data-idx="' + i + '">✏️</button><button class="btn-del-sm" data-idx="' + i + '">🗑️</button></div>';
+        html += '</div>';
     });
+    html += '<div style="margin-top:16px;font-size:11px;color:#666;text-align:center;">💡 Data tersimpan di browser ini (localStorage)</div>';
+    panel.innerHTML = html;
+    panel.querySelectorAll('.btn-edit-sm').forEach(function(b){ b.addEventListener('click', function(){ showForm({ idx: parseInt(this.getAttribute('data-idx')) }); }); });
     panel.querySelectorAll('.btn-del-sm').forEach(function(b){
         b.addEventListener('click', function(){
             if (confirm('Yakin hapus pertandingan ini?')) {
                 var idx = parseInt(this.getAttribute('data-idx'));
                 var arr = currentEvent === 'women' ? DATA.women.matches : DATA[currentEvent].matches[currentGroup];
-                arr.splice(idx, 1);
-                saveData(DATA);
-                render();
-                renderAdminPanel();
+                arr.splice(idx, 1); saveData(DATA); render(); renderAdminPanel();
             }
         });
     });
@@ -629,16 +1709,11 @@ function showList() {
 
 function showForm(editData) {
     var teams = getCurrentTeams();
-    if (teams.length < 2) {
-        document.getElementById('adminPanelContent').innerHTML = '<div class="empty-message">Butuh minimal 2 tim di grup ini</div>';
-        return;
-    }
+    if (teams.length < 2) { document.getElementById('adminPanelContent').innerHTML = '<div class="empty-message">Butuh minimal 2 tim</div>'; return; }
     var m = editData
         ? getMatches(currentEvent, currentEvent === 'women' ? null : currentGroup)[editData.idx]
         : { home:teams[0], away:teams[1], homeScore:0, awayScore:0, date:'', time:'08.30', homeScorers:[], awayScorers:[], homeYellows:[], awayYellows:[], homeReds:[], awayReds:[] };
-
     var opts = teams.map(function(t){ return '<option value="' + t + '">' + t + '</option>'; }).join('');
-
     var html = '';
     html += '<div class="form-row"><div class="form-group"><label>Tim Home</label><select id="fHome">' + opts + '</select></div>';
     html += '<div class="form-group"><label>Tim Away</label><select id="fAway">' + opts + '</select></div></div>';
@@ -653,20 +1728,12 @@ function showForm(editData) {
     html += '<div class="form-group"><label>🟥 Kartu Merah Home</label><input type="text" id="fHomeReds" value="' + toText(m.homeReds) + '" placeholder="5:Budi"></div>';
     html += '<div class="form-group"><label>🟥 Kartu Merah Away</label><input type="text" id="fAwayReds" value="' + toText(m.awayReds) + '" placeholder="13:Julian"></div>';
     html += '<div class="admin-actions"><button class="admin-btn btn-secondary" id="btnCancel">Batal</button><button class="admin-btn btn-primary" id="btnSave">💾 Simpan</button></div>';
-
     document.getElementById('adminPanelContent').innerHTML = html;
-
     if (editData) {
         document.getElementById('fHome').value = m.home;
         document.getElementById('fAway').value = m.away;
     }
-
-    document.getElementById('btnCancel').addEventListener('click', function(){
-        document.getElementById('tabList').classList.add('active');
-        document.getElementById('tabForm').classList.remove('active');
-        showList();
-    });
-
+    document.getElementById('btnCancel').addEventListener('click', function(){ activateTab('tabList'); showList(); });
     document.getElementById('btnSave').addEventListener('click', function(){
         var home = document.getElementById('fHome').value;
         var away = document.getElementById('fAway').value;
@@ -674,13 +1741,11 @@ function showForm(editData) {
         var d = document.getElementById('fDate').value;
         var t = document.getElementById('fTime').value;
         if (!d || !t) { alert('Tanggal dan jam wajib diisi!'); return; }
-
         var nm = {
             home: home, away: away,
             homeScore: parseInt(document.getElementById('fHomeScore').value) || 0,
             awayScore: parseInt(document.getElementById('fAwayScore').value) || 0,
-            date: inputToDMY(d),
-            time: t.replace(':', '.'),
+            date: inputToDMY(d), time: t.replace(':', '.'),
             homeScorers: parseText(document.getElementById('fHomeScorers').value),
             awayScorers: parseText(document.getElementById('fAwayScorers').value),
             homeYellows: parseText(document.getElementById('fHomeYellows').value),
@@ -688,44 +1753,86 @@ function showForm(editData) {
             homeReds: parseText(document.getElementById('fHomeReds').value),
             awayReds: parseText(document.getElementById('fAwayReds').value)
         };
-
         var arr = currentEvent === 'women' ? DATA.women.matches : DATA[currentEvent].matches[currentGroup];
-        if (editData) arr[editData.idx] = nm;
-        else arr.push(nm);
-
-        saveData(DATA);
-        render();
-        renderAdminPanel();
+        if (editData) arr[editData.idx] = nm; else arr.push(nm);
+        saveData(DATA); render(); renderAdminPanel();
         alert('✅ Pertandingan disimpan!');
     });
 }
 
+// ===== FITUR PUBLISH =====
+function showPublish() {
+    var panel = document.getElementById('adminPanelContent');
+    var html = '';
+    html += '<div class="publish-info">';
+    html += '<strong>📥 Cara Publish ke Publik:</strong>';
+    html += '<ol>';
+    html += '<li>Klik tombol <strong>Download index.html</strong> di bawah</li>';
+    html += '<li>File <code>index.html</code> baru akan ter-download (sudah berisi data terbaru)</li>';
+    html += '<li>Upload file itu ke GitHub / Netlify (timpa file lama)</li>';
+    html += '<li>Tunggu 1-2 menit → publik lihat data terbaru ✅</li>';
+    html += '</ol>';
+    html += '</div>';
+    html += '<button class="admin-btn btn-publish" id="btnDownload">📥 Download index.html Terbaru</button>';
+    html += '<div style="margin-top:14px;font-size:11px;color:#666;line-height:1.6;text-align:center;">';
+    html += '⚠️ File yang di-download sudah include semua data yang kamu input di Panel Admin.';
+    html += '</div>';
+    panel.innerHTML = html;
+    document.getElementById('btnDownload').addEventListener('click', downloadNewIndex);
+}
+
+function downloadNewIndex() {
+    // Ambil HTML asli
+    var html = document.documentElement.outerHTML;
+
+    // Cari script tag dengan id app-script
+    var scriptEl = document.getElementById('app-script');
+    var oldScript = scriptEl.textContent;
+
+    // Ganti bagian DATA_DEFAULT dengan data terbaru (DATA)
+    var newDataStr = 'var DATA_DEFAULT = ' + JSON.stringify(DATA, null, 4) + ';';
+    var newScript = oldScript.replace(/var DATA_DEFAULT = \{[\s\S]*?\n\};/, newDataStr);
+
+    // Buat HTML baru
+    var newHtml = html.replace(scriptEl.textContent, newScript);
+
+    // Download
+    var blob = new Blob([newHtml], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    alert('✅ File index.html berhasil di-download!\n\nLangkah selanjutnya:\n1. Upload file ini ke GitHub/Netlify\n2. Timpa file index.html yang lama\n3. Tunggu 1-2 menit → publik lihat data terbaru');
+}
+
+// ===== UTILS =====
 function parseText(str) {
     if (!str || !str.trim()) return [];
     return str.split(',').map(function(s){
-        s = s.trim();
-        if (!s) return null;
+        s = s.trim(); if (!s) return null;
         if (s.toUpperCase() === 'OG') return { number:0, name:'OG' };
         var p = s.split(':');
         if (p.length < 2) {
-            var sp = s.split(/\s+/);
-            var n = parseInt(sp[0]);
+            var sp = s.split(/\s+/); var n = parseInt(sp[0]);
             return { number: isNaN(n) ? 0 : n, name: sp.slice(1).join(' ') || s };
         }
         return { number: parseInt(p[0]) || 0, name: p.slice(1).join(':').trim() };
     }).filter(Boolean);
 }
-
 function toText(arr) {
     if (!arr || !arr.length) return '';
     return arr.map(function(s){ return s.number === 0 ? 'OG' : s.number + ':' + s.name; }).join(', ');
 }
-
 function inputToDMY(v) { var p = v.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
 function dmyToInput(v) { if (!v) return ''; var p = v.split('/'); return p[2] + '-' + p[1] + '-' + p[0]; }
 
 // ===== START =====
 render();
 </script>
-</body>
-</html>
+
+</body></html>
