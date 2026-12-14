@@ -7,7 +7,7 @@
         body { background: #0a0a0a; padding: 16px 12px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; }
         .container { max-width: 550px; width: 100%; margin: 0 auto; background: #0a0a0a; border-radius: 28px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
         .pssi-header { background: #fff; padding: 24px 20px 20px; text-align: center; }
-        .logo-pssi img { max-width: 130px; height: auto; display: block; margin: 0 auto; }
+        .logo-pssi img { max-width: 130px; height: auto; display: block; margin: 0 auto; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
         .event-title { color: #d4a017; font-size: 16px; font-weight: 900; letter-spacing: 3px; margin-top: 8px; text-transform: uppercase; }
         .event-nav { display: flex; background: #1a1a1a; border-bottom: 2px solid #2a2a2a; overflow-x: auto; }
         .event-btn { flex: 1; padding: 16px 12px; background: none; border: none; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.5); cursor: pointer; white-space: nowrap; min-height: 48px; }
@@ -82,8 +82,6 @@
         .sg-stat { color: #d4a017; font-weight: 700; }
         .empty-message { padding: 40px 20px; text-align: center; color: #888; font-size: 15px; background: #141414; border-radius: 12px; }
 
-        .admin-fab { position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #d4a017, #b8860b); color: #fff; font-size: 24px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(212,160,23,0.5); z-index: 999; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
-        .admin-fab:hover { transform: scale(1.1); }
         .admin-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 20px 12px; }
         .admin-modal.show { display: flex; }
         .admin-box { background: #1a1a1a; border-radius: 16px; width: 100%; max-width: 520px; margin: auto; border: 1px solid #2a2a2a; overflow: hidden; }
@@ -146,7 +144,6 @@
             .upcoming-left .team-name { font-size: 11px; max-width: 80px; }
             .upcoming-right { min-width: 90px; }
             .match-full-date { font-size: 10px; }
-            .admin-fab { width: 48px; height: 48px; font-size: 20px; bottom: 16px; right: 16px; }
         }
     </style>
 </head>
@@ -154,26 +151,26 @@
 <div class="container">
     <div class="pssi-header">
         <div class="logo-pssi">
-            <img src="https://i.ibb.co.com/0V82W7TP/file-00000000decc7206a2759c0a010a5e40.png" alt="PSSI Kutai Barat Logo">
+            <img src="https://i.ibb.co.com/0V82W7TP/file-00000000decc7206a2759c0a010a5e40.png" alt="PSSI Kutai Barat Logo" id="pssiLogo">
         </div>
         <div class="event-title">OFFICIAL COMPETITION 2026</div>
     </div>
     <div class="event-nav" id="eventNav">
-        <button class="event-btn active" data-event="women">Kubar Women</button>
-        <button class="event-btn" data-event="u10">Bocah Seru U10</button>
+        <button class="event-btn" data-event="women">Kubar Women</button>
+        <button class="event-btn active" data-event="u10">Bocah Seru U10</button>
         <button class="event-btn" data-event="u12">Bocah Seru U12</button>
     </div>
-    <div id="eventHeader"><div class="event-header"><div class="event-logo" style="color:#ff6b8a;">Kubar Women League<span class="sub" style="color:#ff6b8a;opacity:0.7;">⚽ Official Competition</span></div></div></div>
-    <div id="groupNavContainer"><div class="group-nav"><button class="group-btn active">All Teams</button></div></div>
+    <div id="eventHeader"><div class="event-header"><div class="event-logo" style="color:#ff6b35;">Bocah Seru U10<span class="sub" style="color:#ff6b35;opacity:0.7;">⚽ Official Competition</span></div></div></div>
+    <div id="groupNavContainer"><div class="group-nav"><button class="group-btn" data-group="A">Group A</button><button class="group-btn active" data-group="B">Group B</button></div></div>
     <div id="subTabsContainer"><div class="sub-tabs"><button class="sub-tab active" data-sub="schedule">Pertandingan</button><button class="sub-tab" data-sub="standings">Klasemen</button><button class="sub-tab" data-sub="players">Pemain</button></div></div>
-    <div id="contentContainer"><div class="content-panel active"><div class="section-title">📅 Pertandingan</div><div class="match-card past"><div class="match-header"><span>11/12/2026 | 08.30 WITA</span></div><div class="match-teams"><span class="team-name">SSB GEISKA SPORT</span><span class="match-score">0 - 0</span><span class="team-name">SSB PERSIMUJA</span></div></div><div class="match-card past"><div class="match-header"><span>10/07/2026 | 15.00 WITA</span></div><div class="match-teams"><span class="team-name">AKADEMI NYUATAN BERSATU</span><span class="match-score">0 - 0</span><span class="team-name">SSB SIAM PUTRI</span></div></div><div class="match-card past"><div class="match-header"><span>10/07/2026 | 10.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB PERSIMUJA</span><span class="match-score">0 - 1</span><span class="team-name">SSB FC AJENDA</span></div><div class="match-details"><div class="goal-left"></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 4 Zahira Naimah</span></div></div></div><div class="match-card past"><div class="match-header"><span>10/07/2026 | 08.30 WITA</span></div><div class="match-teams"><span class="team-name">SSB DELIRIUM MUARA TAE</span><span class="match-score">3 - 0</span><span class="team-name">SSB GEISKA SPORT</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 2 Cinta Aulhia</span><span class="goal-item goal"><span class="emoji">⚽</span> 5 Novenza Laura</span><span class="goal-item owngoal"><span class="emoji">⚽</span> OG</span></div><div class="goal-right"><span class="goal-item yellow"><span class="emoji">🟨</span> 16 Febriani</span></div></div></div><div class="match-card past"><div class="match-header"><span>26/06/2026 | 15.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB DELIRIUM MUARA TAE</span><span class="match-score">1 - 2</span><span class="team-name">SSB PERSIMUJA</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 88 Novenza Laura</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 12 Yemma Sari</span><span class="goal-item goal"><span class="emoji">⚽</span> 13 Sandra Kirana</span></div></div></div><div class="match-card past"><div class="match-header"><span>26/06/2026 | 10.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB SIAM PUTRI</span><span class="match-score">1 - 1</span><span class="team-name">SSB GEISKA SPORT</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 2 Rania Laura</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 9 Nadya Novita Sari</span></div></div></div><div class="match-card past"><div class="match-header"><span>26/06/2026 | 08.30 WITA</span></div><div class="match-teams"><span class="team-name">SSB FC AJENDA</span><span class="match-score">3 - 2</span><span class="team-name">AKADEMI NYUATAN BERSATU</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 3 Angela</span><span class="goal-item goal"><span class="emoji">⚽</span> 7 Anjani</span><span class="goal-item owngoal"><span class="emoji">⚽</span> OG</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 11 Elena Sentia</span><span class="goal-item goal"><span class="emoji">⚽</span> 10 Sera</span></div></div></div><div class="match-card past"><div class="match-header"><span>12/06/2026 | 15.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB GEISKA SPORT</span><span class="match-score">1 - 4</span><span class="team-name">SSB FC AJENDA</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 10 Vanesa Putri</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 12 Brygitha</span><span class="goal-item goal"><span class="emoji">⚽</span> 3 Angela</span><span class="goal-item goal"><span class="emoji">⚽</span> 9 Ursula Melati A</span><span class="goal-item goal"><span class="emoji">⚽</span> 2 Angel</span></div></div></div><div class="match-card past"><div class="match-header"><span>12/06/2026 | 10.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB SIAM PUTRI</span><span class="match-score">0 - 0</span><span class="team-name">SSB DELIRIUM MUARA TAE</span></div></div><div class="match-card past"><div class="match-header"><span>12/06/2026 | 08.30 WITA</span></div><div class="match-teams"><span class="team-name">SSB PERSIMUJA</span><span class="match-score">0 - 1</span><span class="team-name">AKADEMI NYUATAN BERSATU</span></div><div class="match-details"><div class="goal-left"><span class="goal-item yellow"><span class="emoji">🟨</span> 13 Sandra Kirana</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 3 Gloria</span></div></div></div><div class="section-divider"></div></div></div>
+    <div id="contentContainer"><div class="content-panel active"><div class="section-title">📅 Pertandingan</div><div class="match-card past"><div class="match-header"><span>12/12/2026 | 09.45 WITA</span></div><div class="match-teams"><span class="team-name">SSB PETRAS</span><span class="match-score">2 - 1</span><span class="team-name">SSB GEISKA SPORT</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 44 M Qori A</span><span class="goal-item goal"><span class="emoji">⚽</span> 44 M Qori A</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 10 Resaldo Christian Y G</span></div></div></div><div class="match-card past"><div class="match-header"><span>12/12/2026 | 09.45 WITA</span></div><div class="match-teams"><span class="team-name">SSB AZZELEN SOCCER</span><span class="match-score">1 - 0</span><span class="team-name">SSB MENARUNG</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 106 Kenzi A</span></div><div class="goal-right"></div></div></div><div class="match-card past"><div class="match-header"><span>12/07/2026 | 09.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB PETRAS</span><span class="match-score">0 - 2</span><span class="team-name">SSB AZZELEN SOCCER</span></div><div class="match-details"><div class="goal-left"></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 11 Azellen Esky Junio</span><span class="goal-item goal"><span class="emoji">⚽</span> 16 Jordan Yapet L</span></div></div></div><div class="match-card past"><div class="match-header"><span>11/07/2026 | 15.45 WITA</span></div><div class="match-teams"><span class="team-name">SSB MENARUNG</span><span class="match-score">1 - 1</span><span class="team-name">SSB GEISKA SPORT</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 4 Marco</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 12 Aurelli Bezalel</span></div></div></div><div class="match-card past"><div class="match-header"><span>28/06/2026 | 09.45 WITA</span></div><div class="match-teams"><span class="team-name">SSB MENARUNG</span><span class="match-score">0 - 2</span><span class="team-name">SSB PETRAS</span></div><div class="match-details"><div class="goal-left"></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 91 Fick Zhou</span><span class="goal-item goal"><span class="emoji">⚽</span> 57 Gasfar F K</span></div></div></div><div class="match-card past"><div class="match-header"><span>27/06/2026 | 09.00 WITA</span></div><div class="match-teams"><span class="team-name">SSB AZZELEN SOCCER</span><span class="match-score">4 - 1</span><span class="team-name">SSB GEISKA SPORT</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 11 Azellen Esky Junio</span><span class="goal-item goal"><span class="emoji">⚽</span> 11 Azellen Esky Junio</span><span class="goal-item goal"><span class="emoji">⚽</span> 6 Kristoper Diky Rapael</span><span class="goal-item goal"><span class="emoji">⚽</span> 18 Gabriel Orlando Eliah</span><span class="goal-item yellow"><span class="emoji">🟨</span> 6 Kristoper Diky Rapael</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 10 Resaldo Christian</span></div></div></div><div class="match-card past"><div class="match-header"><span>14/06/2026 | 09.45 WITA</span></div><div class="match-teams"><span class="team-name">SSB GEISKA SPORT</span><span class="match-score">1 - 3</span><span class="team-name">SSB PETRAS</span></div><div class="match-details"><div class="goal-left"><span class="goal-item goal"><span class="emoji">⚽</span> 3 Christofer Lorenzo B</span></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 44 Muhammad Qori Anhaf</span><span class="goal-item goal"><span class="emoji">⚽</span> 37 Muhammad Adelio M A</span><span class="goal-item goal"><span class="emoji">⚽</span> 91 Fick Zhou</span></div></div></div><div class="match-card past"><div class="match-header"><span>13/06/2026 | 15.15 WITA</span></div><div class="match-teams"><span class="team-name">SSB MENARUNG</span><span class="match-score">0 - 6</span><span class="team-name">SSB AZZELEN SOCCER</span></div><div class="match-details"><div class="goal-left"></div><div class="goal-right"><span class="goal-item goal"><span class="emoji">⚽</span> 18 Gabriel Orlando Eliah</span><span class="goal-item goal"><span class="emoji">⚽</span> 6 Kristoper Diky Rapael</span><span class="goal-item goal"><span class="emoji">⚽</span> 11 Azellen Esky Junio</span><span class="goal-item goal"><span class="emoji">⚽</span> 11 Azellen Esky Junio</span><span class="goal-item goal"><span class="emoji">⚽</span> 11 Azellen Esky Junio</span><span class="goal-item goal"><span class="emoji">⚽</span> 11 Azellen Esky Junio</span></div></div></div><div class="section-divider"></div></div></div>
 </div>
 
-<button class="admin-fab" id="adminFab" title="Panel Admin">⚙️</button>
+<!-- Modal Admin (tetap ada, tapi tanpa tombol FAB) -->
 <div class="admin-modal show" id="adminModal">
     <div class="admin-box">
         <div class="admin-box-head">
-            <h3 id="adminModalTitle">⚙️ Panel Admin - Kubar Women</h3>
+            <h3 id="adminModalTitle">⚙️ Panel Admin - Bocah Seru U10 (Grup B)</h3>
             <button class="admin-close" id="adminClose">×</button>
         </div>
         <div class="admin-box-body" id="adminBody"><div class="admin-tabs"><button class="admin-tab" id="tabList">📋 Daftar</button><button class="admin-tab" id="tabForm">➕ Tambah</button><button class="admin-tab active" id="tabPublish">💾 Publish</button></div><div id="adminPanelContent"><div class="publish-info"><strong>📥 Cara Publish ke Publik:</strong><ol><li>Klik tombol <strong>Download index.html</strong> di bawah</li><li>File <code>index.html</code> baru akan ter-download (sudah berisi data terbaru)</li><li>Upload file itu ke GitHub / Netlify (timpa file lama)</li><li>Tunggu 1-2 menit → publik lihat data terbaru ✅</li></ol></div><button class="admin-btn btn-publish" id="btnDownload">📥 Download index.html Terbaru</button><div style="margin-top:14px;font-size:11px;color:#666;line-height:1.6;text-align:center;">⚠️ File yang di-download sudah include semua data yang kamu input di Panel Admin.</div></div></div>
@@ -433,6 +430,44 @@ var DATA_DEFAULT = {
                 "awayYellows": [],
                 "homeReds": [],
                 "awayReds": []
+            },
+            {
+                "home": "SSB DELIRIUM MUARA TAE",
+                "away": "AKADEMI NYUATAN BERSATU",
+                "homeScore": 0,
+                "awayScore": 1,
+                "date": "11/12/2026",
+                "time": "10.00",
+                "homeScorers": [],
+                "awayScorers": [
+                    {
+                        "number": 12,
+                        "name": "Luna"
+                    }
+                ],
+                "homeYellows": [],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
+            },
+            {
+                "home": "SSB SIAM PUTRI",
+                "away": "SSB FC AJENDA",
+                "homeScore": 0,
+                "awayScore": 1,
+                "date": "11/12/2026",
+                "time": "15.00",
+                "homeScorers": [],
+                "awayScorers": [
+                    {
+                        "number": 7,
+                        "name": "Anjani Kresensia"
+                    }
+                ],
+                "homeYellows": [],
+                "awayYellows": [],
+                "homeReds": [],
+                "awayReds": []
             }
         ]
     },
@@ -599,6 +634,44 @@ var DATA_DEFAULT = {
                     "date": "12/07/2026",
                     "time": "16.30",
                     "homeScorers": [],
+                    "awayScorers": [],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PERSIMUJA",
+                    "away": "SSB FC AJENDA SDN 002 JD",
+                    "homeScore": 0,
+                    "awayScore": 1,
+                    "date": "12/12/2026",
+                    "time": "16.30",
+                    "homeScorers": [],
+                    "awayScorers": [
+                        {
+                            "number": 16,
+                            "name": "Christian Sky"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PERSEMA",
+                    "away": "SSB ASIRA",
+                    "homeScore": 1,
+                    "awayScore": 0,
+                    "date": "12/12/2026",
+                    "time": "16.30",
+                    "homeScorers": [
+                        {
+                            "number": 12,
+                            "name": "M Renaldy Kale"
+                        }
+                    ],
                     "awayScorers": [],
                     "homeYellows": [],
                     "awayYellows": [],
@@ -784,6 +857,53 @@ var DATA_DEFAULT = {
                             "name": "Jordan Yapet L"
                         }
                     ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB PETRAS",
+                    "away": "SSB GEISKA SPORT",
+                    "homeScore": 2,
+                    "awayScore": 1,
+                    "date": "12/12/2026",
+                    "time": "09.45",
+                    "homeScorers": [
+                        {
+                            "number": 44,
+                            "name": "M Qori A"
+                        },
+                        {
+                            "number": 44,
+                            "name": "M Qori A"
+                        }
+                    ],
+                    "awayScorers": [
+                        {
+                            "number": 10,
+                            "name": "Resaldo Christian Y G"
+                        }
+                    ],
+                    "homeYellows": [],
+                    "awayYellows": [],
+                    "homeReds": [],
+                    "awayReds": []
+                },
+                {
+                    "home": "SSB AZZELEN SOCCER",
+                    "away": "SSB MENARUNG",
+                    "homeScore": 1,
+                    "awayScore": 0,
+                    "date": "12/12/2026",
+                    "time": "09.45",
+                    "homeScorers": [
+                        {
+                            "number": 106,
+                            "name": "Kenzi A"
+                        }
+                    ],
+                    "awayScorers": [],
                     "homeYellows": [],
                     "awayYellows": [],
                     "homeReds": [],
@@ -1650,10 +1770,24 @@ document.querySelectorAll('.event-btn').forEach(function(b){
     });
 });
 
+// ===== AKSES ADMIN: KLIK LOGO 5X =====
+var logoClickCount = 0;
+var logoClickTimer = null;
+document.getElementById('pssiLogo').addEventListener('click', function(){
+    logoClickCount++;
+    clearTimeout(logoClickTimer);
+    logoClickTimer = setTimeout(function(){ logoClickCount = 0; }, 1500);
+    if (logoClickCount >= 5) {
+        logoClickCount = 0;
+        clearTimeout(logoClickTimer);
+        adminModal.classList.add('show');
+        renderAdminPanel();
+    }
+});
+
 // ===== ADMIN PANEL =====
 var adminModal = document.getElementById('adminModal');
 var adminBody = document.getElementById('adminBody');
-document.getElementById('adminFab').addEventListener('click', function(){ adminModal.classList.add('show'); renderAdminPanel(); });
 document.getElementById('adminClose').addEventListener('click', function(){ adminModal.classList.remove('show'); });
 adminModal.addEventListener('click', function(e){ if (e.target === adminModal) adminModal.classList.remove('show'); });
 
@@ -1785,11 +1919,11 @@ function downloadNewIndex() {
     // Ambil HTML asli
     var html = document.documentElement.outerHTML;
 
-    // Cari script tag dengan id app-script
+    // Cari script tag
     var scriptEl = document.getElementById('app-script');
     var oldScript = scriptEl.textContent;
 
-    // Ganti bagian DATA_DEFAULT dengan data terbaru (DATA)
+    // Ganti DATA_DEFAULT dengan data terbaru
     var newDataStr = 'var DATA_DEFAULT = ' + JSON.stringify(DATA, null, 4) + ';';
     var newScript = oldScript.replace(/var DATA_DEFAULT = \{[\s\S]*?\n\};/, newDataStr);
 
